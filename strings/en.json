@@ -37,5 +37,208 @@
     ],
     "help": "Talk to a trusted adult. In Québec, call Info-Santé 811. In an emergency, call 911.",
     "urgent": "Painful blisters. Yellow crusts."
+  },
+  "v1_2_0": {
+    "ui": {
+      "title": "Natural treatments: what science says",
+      "intro": "Seen a tip on social media? Let’s look at what studies say, calmly.",
+      "entry": "What studies say, and myths to know",
+      "tabs": "Choose a topic",
+      "openAll": "Open all",
+      "closeAll": "Close all",
+      "gameTitle": "Proved? Guess in one tap",
+      "gameIntro": "Where would you put this remedy or idea? Just for fun, nothing is saved.",
+      "card": "Card",
+      "of": "of",
+      "right": "Well guessed!",
+      "wrong": "Not quite.",
+      "next": "Next card",
+      "finish": "See the end",
+      "done": "You’ve seen all three cards.",
+      "restart": "Play again",
+      "footer": "Gentle care complements your prescribed treatment. It doesn’t replace it."
+    },
+    "groups": {
+      "preuves": {
+        "label": "Evidence",
+        "intro": "Some care is well supported, and some is only promising. The label on each card tells you which."
+      },
+      "pas-prouve": {
+        "label": "Not proven",
+        "intro": "There isn’t enough good evidence that these help eczema. “Not proven” can mean that research is still missing."
+      },
+      "mythes": {
+        "label": "Myths",
+        "intro": "These ideas are common online. Here’s what you should know before trying them."
+      }
+    },
+    "items": {
+      "ceramides": {
+        "title": "Fragrance-free creams with ceramides",
+        "text": [
+          "Moisturizers are strongly recommended. Ceramides are fats naturally found in skin. A fragrance-free cream with ceramides is one good option, but a plain fragrance-free cream works too.",
+          "An analysis of several studies found only a very small advantage for ceramides over other moisturizers. You don’t need an expensive cream."
+        ]
+      },
+      "bains": {
+        "title": "How often to bathe or shower",
+        "text": [
+          "A 2026 study of 438 people found no difference in symptoms between one bath or shower a week and one every day. Earlier research didn’t show that daily bathing makes eczema worse either.",
+          "Choose the frequency that suits you. Keep it short and lukewarm, and moisturize afterwards."
+        ]
+      },
+      "tournesol": {
+        "title": "Sunflower oil",
+        "text": [
+          "In a small study with adults, sunflower oil protected the skin barrier and improved hydration, unlike olive oil. That study didn’t test it as a treatment for eczema patches."
+        ],
+        "note": "Test it on your forearm before using it. Foods applied to the skin can cause an allergy. Stop if your skin becomes red or itchy."
+      },
+      "vitamine-d": {
+        "title": "Vitamin D",
+        "text": [
+          "An analysis published in 2024 combined 11 trials with 686 people. Vitamin D supplements seemed to reduce eczema severity, but results varied between studies and longer studies are needed."
+        ],
+        "note": "Talk to a pharmacist or a doctor before taking a supplement. You can also talk to a parent. High doses are dangerous."
+      },
+      "javel": {
+        "title": "Very diluted bleach baths",
+        "text": [
+          "This is not a natural remedy. It’s a medical treatment that a doctor may suggest for moderate to severe eczema. Some studies found an improvement, while earlier results were less clear.",
+          "This information is here only so you know what it is if your doctor mentions it."
+        ],
+        "note": "Only if a doctor recommends it, and never on your own. Don’t replace your usual care with these baths."
+      },
+      "probiotiques": {
+        "title": "Probiotics",
+        "text": [
+          "Studies found small effects that vary. A 2026 analysis of studies in children couldn’t confirm how useful probiotics really are for treating eczema."
+        ]
+      },
+      "omega-3": {
+        "title": "Omega-3 and fish oil",
+        "text": [
+          "A 2026 review found only two small treatment trials. They suggest a possible benefit in children, but that’s not enough to recommend omega-3 for eczema."
+        ]
+      },
+      "onagre": {
+        "title": "Evening primrose oil",
+        "text": [
+          "Evidence about evening primrose oil for treating eczema is inconsistent or nonexistent. It isn’t recommended for this purpose."
+        ]
+      },
+      "soie": {
+        "title": "Silk clothing",
+        "text": [
+          "A trial in children with moderate to severe eczema found no improvement with special silk clothing. Silk can still be a soft fabric, but there’s no need to spend money buying it for eczema."
+        ]
+      },
+      "suif": {
+        "title": "Beef tallow",
+        "text": [
+          "Reviews published in 2024 and 2025 found little solid clinical evidence. Many posts promoting beef tallow have a commercial interest."
+        ]
+      },
+      "karite": {
+        "title": "Shea butter",
+        "text": [
+          "A study of 34 children tested a cream containing shea butter extract. The cream was well accepted, but the study had no comparison group, and it doesn’t prove that plain shea butter treats eczema.",
+          "A plain, fragrance-free shea butter can be used as a moisturizing option, after testing it on your forearm."
+        ]
+      },
+      "aloes": {
+        "title": "Aloe vera",
+        "text": [
+          "There’s not enough evidence to say that aloe vera helps eczema. The gel is usually well tolerated, but it can sometimes cause burning or a rash. To soothe itchy skin, you can use a cool compress."
+        ]
+      },
+      "miel": {
+        "title": "Honey on the skin",
+        "text": [
+          "Manuka honey improved eczema patches in 14 adults over 7 days, but that study had no comparison group. Another trial with 15 adults found no difference between kanuka honey and a cream. The evidence is weak and mixed, and honey can irritate the skin."
+        ]
+      },
+      "adoucisseurs": {
+        "title": "Water softeners",
+        "text": [
+          "A trial in children found no additional benefit from water softeners. British guidelines don’t recommend them for eczema. The trial looked at water softeners, not every type of water filter."
+        ]
+      },
+      "mythe-regimes": {
+        "title": "Cutting out foods or eating only meat will get rid of eczema.",
+        "text": [
+          "Carnivore diets, or removing gluten, milk or seed oils, rarely solve eczema. Major restrictions can cause nutritional deficiencies and weight loss, and affect your growth. Don’t change your diet this way without talking to a doctor."
+        ]
+      },
+      "mythe-nigelle": {
+        "title": "Black seed oil treats eczema.",
+        "text": [
+          "Black seed oil, also called black cumin oil, has caused serious skin reactions. Three people had to be hospitalized."
+        ]
+      },
+      "mythe-olive": {
+        "title": "Olive oil is gentle on skin because it’s natural.",
+        "text": [
+          "After 4 weeks of applying it to the skin, olive oil damaged the skin barrier and caused mild redness in adults, with or without a history of eczema. This is about applying it to your skin: there’s no problem with eating it."
+        ]
+      },
+      "mythe-intestin": {
+        "title": "Eczema always comes from the gut.",
+        "text": [
+          "Eczema can’t always be explained by the gut or by a lack of vitamins. Genes and environmental factors both play a role. Some supplements have shown promising results, but none has been shown to get rid of eczema."
+        ]
+      },
+      "mythe-remplacement": {
+        "title": "Beef tallow or a natural cream can replace prescribed treatment.",
+        "text": [
+          "Dermatologists strongly recommend prescribed treatments. Beef tallow hasn’t been proven to treat eczema, and some creams sold as natural or herbal secretly contained strong corticosteroids. Talk to a doctor or pharmacist before changing a treatment."
+        ]
+      }
+    },
+    "quiz": [
+      {
+        "q": "What did a study find when comparing daily bathing with bathing once a week?",
+        "a": [
+          "Daily bathing always made eczema worse",
+          "Weekly bathing made eczema disappear",
+          "No difference in symptoms"
+        ],
+        "why": "The 2026 study found no difference in symptoms. Keep baths short and lukewarm, then moisturize."
+      },
+      {
+        "q": "What should you do before applying sunflower oil to your skin?",
+        "a": [
+          "Test it on your forearm",
+          "Mix it with olive oil",
+          "Put it straight onto your whole body"
+        ],
+        "why": "First test it on your forearm. Stop if your skin becomes red or itchy."
+      },
+      {
+        "q": "Can a cream sold as “natural” hide medication?",
+        "a": [
+          "No, never",
+          "Yes, some contained undeclared steroids",
+          "Only if it smells bad"
+        ],
+        "why": "Some creams sold as herbal contained powerful corticosteroids that weren’t listed. Ask a doctor or pharmacist before changing a treatment."
+      }
+    ],
+    "extra": {
+      "hyd": "A fragrance-free cream with ceramides is another option. A plain fragrance-free cream works too.",
+      "bath": "One bath or shower a day is reasonable. It should be short (5 to 10 minutes), with lukewarm water, without adding soap or bubble bath.",
+      "freq": "You can bathe less often or every day: a study found no difference in symptoms between once a week and every day. Choose what suits you, then moisturize afterwards.",
+      "diet": "This includes carnivore diets and removing gluten, milk or seed oils. Major restrictions can cause deficiencies and weight loss, and affect growth.",
+      "oliveT": "Olive oil on the skin",
+      "olive": "Applied to the skin, olive oil can damage the skin barrier. There’s no problem with eating it.",
+      "nigT": "Black seed oil",
+      "nig": "Black seed oil, or black cumin oil, has caused serious skin reactions, including cases that required hospitalization.",
+      "repT": "Replacing prescribed treatment",
+      "rep": "Don’t replace a prescribed treatment with beef tallow or a “natural” cream. Some of these creams secretly contained strong steroids. Talk to a doctor or pharmacist before changing anything.",
+      "legacy": "Previous record",
+      "guessLabel": "Choose where to put this card",
+      "bleachShort": "Doctor’s advice only"
+    },
+    "emergencyExample": "Call 911 if you have trouble breathing or if your face or lips swell."
   }
 }

@@ -2,7 +2,7 @@
 import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
 import fs from 'fs';
 const base = process.argv[2] || 'http://127.0.0.1:8831/';
-const out = '/workspace/qa/peau-eczema/2026-12-31-dev/';
+const out = '/workspace/qa/peau-eczema/2027-01-01-v120/e2e/';
 fs.mkdirSync(out, { recursive: true });
 const tag = /127\.0\.0\.1|localhost/.test(base) ? 'local' : 'live';
 let fail = 0, n = 0;
@@ -92,18 +92,18 @@ ok(await p.isChecked('input[data-oat="0"]'), 'bain d’avoine : étape gardée')
 await go('#/quiz');
 await p.click('#q-start');
 let answered = 0;
-for (let i = 0; i < 13; i++) {
+for (let i = 0; i < 16; i++) {
   const good = await p.evaluate(async () => (await import('./js/data.js')).QUIZ);
   await p.click('[data-answer="' + good[i].c + '"]');
   if (i === 0) { ok(await p.locator('.explain').isVisible(), 'quiz : explication après la réponse'); await shot('quiz-question'); }
   await p.click('#q-next');
   answered++;
 }
-ok(/13\/13/.test(await p.locator('.score-big').innerText()), 'quiz : résultat ' + (await p.locator('.score-big').innerText()));
+ok(/16\/16/.test(await p.locator('.score-big').innerText()), 'quiz : résultat ' + (await p.locator('.score-big').innerText()));
 await go('#/');
 await p.reload(); await p.click('.tab[href="#/quiz"]');
 await p.waitForTimeout(400);
-ok(/Ton record : 13\/13/.test(await p.locator('main').innerText()), 'quiz : record gardé');
+ok(/Ton record : 16\/16/.test(await p.locator('main').innerText()), 'quiz : record gardé');
 
 // respiration
 await go('#/soulager/stress');
@@ -139,7 +139,7 @@ await p.setViewportSize({ width: 412, height: 915 });
 // service worker + hors ligne
 await go('#/');
 const swState = await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; return { scope: r.scope, keys: await caches.keys() }; });
-ok(swState.keys.includes('peau-eczema-1.1.0'), 'SW : cache ' + swState.keys.join(','));
+ok(swState.keys.includes('peau-eczema-1.2.0'), 'SW : cache ' + swState.keys.join(','));
 await p.waitForTimeout(800);
 await ctx.setOffline(true);
 await p.goto(base + '#/soulager', { waitUntil: 'load' }).catch(() => {});
@@ -155,7 +155,7 @@ await ctx.setOffline(false);
 // axe
 const axeSrc = fs.readFileSync('/workspace/pilier-work/node_modules/axe-core/axe.min.js', 'utf8');
 let viol = 0;
-for (const h of ['#/', '#/comprendre', '#/soulager', '#/suivi', '#/quiz', '#/avoine', '#/routine', '#/sources', '#/apropos', '#/consulter', '#/antigrattage', '#/poussee']) {
+for (const h of ['#/', '#/comprendre', '#/soulager', '#/suivi', '#/quiz', '#/avoine', '#/routine', '#/sources', '#/apropos', '#/consulter', '#/antigrattage', '#/poussee', '#/science']) {
   await go(h);
   await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   await p.addScriptTag({ content: axeSrc });

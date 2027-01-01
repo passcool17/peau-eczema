@@ -582,3 +582,48 @@ html, body { overflow-x: clip; }
 .guide-step.center .guide-nav { width: 100%; }
 .guide-nav > button:disabled { display: none; }
 .ag-clock-text small { display: block; }
+
+/* ---------- 1.2.0 : traitements naturels et science ---------- */
+.entry-science { background: var(--sand); }
+.entry-science .entry-icon { background: var(--card); }
+.sci-view { container-type: inline-size; }
+.sci-hero h1 { font-size: 1.65rem; overflow-wrap: break-word; }
+.sci-hero .nat-art { display: block; width: 104px; height: auto; }
+.sci-nav { min-width: 0; scroll-margin-top: 80px; }
+.sci-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1); padding: var(--s-1); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-m); }
+.sci-tabs [role="tab"] { min-width: 0; min-height: 48px; padding: var(--s-2) var(--s-1); border: 1px solid transparent; border-radius: var(--r-s); background: transparent; color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: transform .18s var(--spring); }
+.sci-tabs [role="tab"][aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.sci-tabs [role="tab"]:hover, .sci-tabs [role="tab"]:focus-visible { border-color: var(--accent); }
+.sci-tabs [role="tab"]:active { transform: scale(.97); }
+.sci-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.sci-panel[hidden] { display: none; }
+.sci-panel-head { display: grid; gap: var(--s-1); }
+.sci-panel-head p { color: var(--ink-2); }
+.sci-all { justify-self: start; padding-inline: var(--s-3); }
+.sci-all:hover, .sci-all:focus-visible, .sci-card > summary:hover, .sci-card > summary:focus-visible { background: var(--bg-2); }
+.sci-card, .sci-card > summary > * { min-width: 0; }
+.sci-card > summary .t { overflow-wrap: break-word; line-height: 1.3; }
+.sci-card > summary:active { background: var(--bg-2); }
+.sci-link { justify-self: start; text-align: center; }
+.sci-guess { overflow-wrap: break-word; font-size: 1.25rem; }
+.sci-count { font-variant-numeric: tabular-nums; }
+.sci-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+.sci-choices .btn { text-align: center; }
+.sci-choices .btn:hover, .sci-choices .btn:focus-visible, .sci-link:hover, .sci-link:focus-visible { background: var(--accent-soft); }
+.sci-feedback { padding: var(--s-4); border-radius: var(--r-s); }
+.sci-feedback.right { background: var(--good-soft); }
+.sci-feedback.wrong { background: var(--warn-soft); }
+.sci-game > .btn { justify-self: stretch; }
+@container (max-width: 17rem) {
+  .sci-hero .nat-hero-top { grid-template-columns: minmax(0, 1fr); }
+  .sci-hero .nat-art { display: none; }
+  .sci-tabs { grid-template-columns: minmax(0, 1fr); }
+  details.sci-card > summary { grid-template-columns: minmax(0, 1fr) 24px; }
+  details.sci-card > summary > .ico { display: none; }
+}
+@media (min-width: 600px) {
+  .sci-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sci-panel:not([hidden]), .sci-card[open] > .sec-body, .sci-feedback { animation: view-in .22s var(--ease); }
+}

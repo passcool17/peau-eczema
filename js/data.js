@@ -1,5 +1,5 @@
 // Contenu de « Peau & Eczéma · soins doux ». Chaque bloc renvoie à ses sources (ids de SOURCES).
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 export const OTHER_APP = 'https://passcool17.github.io/peau-ph-ado/';
 
 const pm = (id) => 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=' + id + '&rettype=abstract&retmode=text';
@@ -45,6 +45,30 @@ export const SOURCES = [
   { id: 'nhs-breath', title: 'Breathing exercises for stress', org: 'NHS (Royaume-Uni)', year: '2026', url: 'https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/' },
   { id: 'derm-herp', title: 'Eczema herpeticum', org: 'DermNet', year: '2026', url: 'https://dermnetnz.org/topics/eczema-herpeticum' },
   { id: 'qc-811', title: 'Info-Santé 811', org: 'Gouvernement du Québec (Québec.ca)', year: 's. d.', url: 'https://www.quebec.ca/sante/trouver-une-ressource/info-sante-811' },
+  { id: "aad-guidelines-2026", title: "Guidelines of care for the management of atopic dermatitis in pediatric patients (Davis et coll.)", org: "Journal of the American Academy of Dermatology", year: "2026", url: pm(41949508), note: "Résumé PubMed (PMID 41949508)" },
+  { id: "ceramides", title: "The Efficacy of Moisturisers Containing Ceramide Compared with Other Moisturisers in the Management of Atopic Dermatitis (Nugroho et coll.)", org: "Indian Journal of Dermatology", year: "2023", url: pm(37151263), note: "Résumé PubMed (PMID 37151263)" },
+  { id: "bath-freq", title: "Weekly versus daily bathing for people with eczema: results of the Eczema Bathing online randomized controlled trial (Bradshaw et coll.)", org: "British Journal of Dermatology", year: "2026", url: pm(41208015), note: "Résumé PubMed (PMID 41208015)" },
+  { id: "bath-daily", title: "Does daily bathing or showering worsen atopic dermatitis severity? A systematic review and meta-analysis (Hua et coll.)", org: "Archives of Dermatological Research", year: "2021", url: pm(33196889), note: "Résumé PubMed (PMID 33196889)" },
+  { id: "olive-sunflower", title: "Effect of olive and sunflower seed oil on the adult skin barrier: implications for neonatal skin care (Danby et coll.)", org: "Pediatric Dermatology", year: "2013", url: pm(22995032), note: "Résumé PubMed (PMID 22995032)" },
+  { id: "vitd", title: "Vitamin D Supplementation for Treating Atopic Dermatitis in Children and Adults: A Systematic Review and Meta-Analysis (Nielsen et coll.)", org: "Nutrients", year: "2024", url: pm(39683522), note: "Résumé PubMed (PMID 39683522)" },
+  { id: "bleach", title: "Bleach baths for atopic dermatitis: A systematic review and meta-analysis including unpublished data, Bayesian interpretation, and GRADE (Bakaa et coll.)", org: "Annals of Allergy, Asthma & Immunology", year: "2022", url: pm(35367346), note: "Résumé PubMed (PMID 35367346)" },
+  { id: "probiotics-2026", title: "Probiotics for pediatric atopic dermatitis: A systematic review and meta-analysis of randomized controlled trials (Arif et coll.)", org: "Journal of Allergy and Clinical Immunology: Global", year: "2026", url: pm(41675035), note: "Résumé PubMed (PMID 41675035)" },
+  { id: "probiotics-2025", title: "Probiotics for the Treatment of Atopic Dermatitis in Adults: A Systematic Review and Meta-Analysis (Yingying et coll.)", org: "Indian Journal of Dermatology", year: "2025", url: pm(40740395), note: "Résumé PubMed (PMID 40740395)" },
+  { id: "omega3", title: "Prenatal and postnatal omega-3 supplementation for the prevention and treatment of atopic dermatitis: a systematic review of randomized controlled trials (Aljabri et coll.)", org: "Frontiers in Allergy", year: "2026", url: pm(43075028), note: "Résumé PubMed (PMID 43075028)" },
+  { id: "silk", title: "Randomised controlled trial of silk therapeutic garments for the management of atopic eczema in children: the CLOTHES trial (Thomas et coll.)", org: "Health Technology Assessment", year: "2017", url: pm(28409557), note: "Résumé PubMed (PMID 28409557)" },
+  { id: "tallow-2024", title: "Tallow, Rendered Animal Fat, and Its Biocompatibility With Skin: A Scoping Review (Russell et coll.)", org: "Cureus", year: "2024", url: pm(38910727), note: "Résumé PubMed (PMID 38910727)" },
+  { id: "tallow-2025", title: "Beef Tallow-Based Skincare Claims in Social Media: A Cross-Sectional Analysis (Almatroud et coll.)", org: "Journal of Cosmetic Dermatology", year: "2025", url: pm(41312576), note: "Résumé PubMed (PMID 41312576)" },
+  { id: "shea", title: "Patient acceptability, efficacy, and skin biophysiology of a cream and cleanser containing lipid complex with shea butter extract versus a ceramide product for eczema (Hon et coll.)", org: "Hong Kong Medical Journal", year: "2015", url: pm(26314567), note: "Résumé PubMed (PMID 26314567)" },
+  { id: "honey-manuka", title: "Honey is potentially effective in the treatment of atopic dermatitis: Clinical and mechanistic studies (Alangari et coll.)", org: "Immunity, Inflammation and Disease", year: "2017", url: pm(28474502), note: "Résumé PubMed (PMID 28474502)" },
+  { id: "honey-kanuka", title: "A randomised controlled trial of topical Kanuka honey for the treatment of eczema (Fingleton et coll.)", org: "JRSM Open", year: "2014", url: pm(25057363), note: "Résumé PubMed (PMID 25057363)" },
+  { id: "softener", title: "A randomised controlled trial of ion-exchange water softeners for the treatment of eczema in children (Thomas et coll.)", org: "PLoS Medicine", year: "2011", url: pm(21358807), note: "Résumé PubMed (PMID 21358807)" },
+  { id: "nigella", title: "Association Between Severe Acute Contact Dermatitis Due to Nigella sativa Oil and Epidermal Apoptosis (Gaudin et coll.)", org: "JAMA Dermatology", year: "2018", url: pm(30073256), note: "Résumé PubMed (PMID 30073256)" },
+  { id: "hidden-steroids", title: "Herbal creams used for atopic eczema in Birmingham, UK illegally contain potent corticosteroids (Ramsay et coll.)", org: "Archives of Disease in Childhood", year: "2003", url: pm(14670768), note: "Résumé PubMed (PMID 14670768)" },
+  { id: "nea-moist", title: "The Best Eczema Lotions and Moisturizers", org: NEA, year: "2026", url: "https://nationaleczema.org/treatments/moisturizing/" },
+  { id: "esc-alt", title: "Ask the Doctor: Alternative therapies for treating eczema", org: ESC, year: "2024", url: "https://eczemahelp.ca/ask-the-doctor-alternative-therapies-for-treating-eczema/" },
+  { id: "nccih-skin", title: "Skin Conditions and Complementary Health Approaches", org: "NCCIH, National Institutes of Health (États-Unis)", year: "s. d.", url: "https://www.nccih.nih.gov/health/providers/digest/skin-conditions-and-complementary-health-approaches" },
+  { id: "aloe", title: "Aloe Vera: Usefulness and Safety", org: "NCCIH, National Institutes of Health (États-Unis)", year: "s. d.", url: "https://www.nccih.nih.gov/health/aloe-vera" },
+  { id: "nice", title: "Atopic eczema in under 12s: diagnosis and management (CG57), Recommendations", org: "NICE (Royaume-Uni)", year: "s. d.", url: "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations" },
 ];
 
 // ---------- Comprendre ----------
@@ -116,14 +140,16 @@ export const SOOTHE = [
       'Dans les 3 minutes, applique une bonne couche d’hydratant sur le reste de la peau.',
     ] },
     { type: 'p', text: 'Choisis une crème épaisse ou un onguent, sans parfum. Un onguent retient mieux l’eau dans la peau. La gelée de pétrole (vaseline) est un bon choix pour les zones très sèches ou qui démangent beaucoup.' },
+    { type: 'p', text: "Une crème aux céramides sans parfum est une autre option. Une crème ordinaire sans parfum convient aussi." },
     { type: 'p', text: 'Hydrate souvent, au moins 2 fois par jour, et continue même quand ta peau va mieux. Hydrate aussi après t’être lavé les mains, et avant de dormir.' },
     { type: 'callout', text: 'Ne mets pas tes doigts dans un pot d’hydratant : utilise une spatule propre ou une pompe, pour ne pas contaminer le pot.' },
-  ], src: ['esc-treat', 'nea-wet', 'aad-home', 'aad-winter', 'aad-moist', 'nea-winter', 'nhs', 'aad-prod'] },
+  ], src: ['esc-treat', 'nea-wet', 'aad-home', 'aad-winter', 'aad-moist', 'nea-winter', 'nhs', 'aad-prod', 'ceramides', 'nea-moist'] },
   { id: 'bain', icon: 'wash', title: 'Bains et douches courts, à l’eau tiède', blocks: [
     { type: 'p', text: 'Un bain ou une douche par jour, c’est raisonnable. Il faut qu’il soit court (5 à 10 minutes), à l’eau tiède, sans rien ajouter comme du savon ou du bain moussant.' },
+    { type: 'p', text: "Tu peux te laver moins souvent ou tous les jours : une étude n’a trouvé aucune différence dans les symptômes entre une fois par semaine et tous les jours. Choisis ce qui te convient, puis hydrate ta peau." },
     { type: 'p', text: 'L’hiver, une douche chaude peut faire du bien sur le coup, mais l’eau chaude assèche la peau et peut aggraver l’eczéma.' },
     { type: 'p', text: 'Après le sport, une douche rapide à l’eau tiède enlève la sueur. Tamponne ensuite la peau et mets ton hydratant.' },
-  ], src: ['esc-treat', 'nea-winter', 'aad-sports', 'aad-prod'] },
+  ], src: ['esc-treat', 'nea-winter', 'aad-sports', 'aad-prod', 'bath-freq', 'nea-moist'] },
   { id: 'coco', icon: 'leaf', title: 'Huile de coco vierge', blocks: [
     { type: 'p', text: 'Dans une étude menée auprès de 117 enfants ayant un eczéma léger à modéré, l’huile de coco vierge appliquée sur la peau pendant 8 semaines a donné de meilleurs résultats que l’huile minérale : le score de gravité a baissé de 68 % en moyenne, contre 38 %.' },
     { type: 'p', text: 'C’est une seule étude, chez des enfants. L’huile de coco peut donc être une option, mais elle ne remplace pas l’hydratant ni le traitement conseillés par un médecin.' },
@@ -197,8 +223,11 @@ export const AVOID = [
   ['Eau chaude', 'L’eau chaude assèche la peau et peut aggraver l’eczéma.', ['nea-winter', 'cda']],
   ['Gommages et frottements', 'Frotter peut déclencher l’eczéma. Tamponne, ne frotte pas.', ['aad-body', 'nea-wet']],
   ['Produits « naturels » parfumés', '« Naturel » ne veut pas dire doux. Choisis « sans parfum » plutôt que « non parfumé ».', ['cda', 'aad-prod', 'fragrance']],
-  ['Régimes d’éviction sans médecin', 'Enlever des aliments ou des groupes d’aliments longtemps, sans avis médical, n’est pas recommandé et peut faire plus de mal que de bien.', ['esc-about', 'aad-food']],
+  ['Régimes d’éviction sans médecin', 'Enlever des aliments ou des groupes d’aliments longtemps, sans avis médical, n’est pas recommandé et peut faire plus de mal que de bien. Cela comprend le régime carnivore et le retrait du gluten, du lait ou des huiles de graines. Des restrictions importantes peuvent causer des carences et une perte de poids, et nuire à la croissance.', ['esc-about', 'aad-food']],
   ['Savons antibactériens et antiseptiques', 'Les dermatologues conseillent souvent d’éviter les savons antibactériens et les antiseptiques sur la peau : ils peuvent aggraver l’eczéma.', ['aad-infect']],
+  ["Huile d’olive sur la peau", "Appliquée sur la peau, l’huile d’olive peut abîmer la barrière de la peau. Il n’y a aucun problème à en manger.", ["olive-sunflower", "esc-alt"]],
+  ["Huile de nigelle", "L’huile de nigelle, ou huile de cumin noir, a causé de graves réactions de la peau, dont des cas qui ont demandé une hospitalisation.", ["nigella"]],
+  ["Remplacer le traitement prescrit", "Ne remplace pas un traitement prescrit par du suif de bœuf ou une crème « naturelle ». Certaines de ces crèmes contenaient en cachette des stéroïdes puissants. Parle à un médecin ou à un pharmacien avant de changer quoi que ce soit.", ["hidden-steroids", "aad-guidelines-2026", "tallow-2025"]],
 ];
 
 export const PATCH = {
@@ -211,6 +240,7 @@ export const CONSULT = {
   title: 'Quand consulter',
   doctor: ['Ton eczéma dure, s’étend ou revient souvent.', 'Les soins ne t’aident pas.', 'Tu perds du sommeil à cause des démangeaisons.', 'Tu as besoin d’aide pour trouver tes déclencheurs.'],
   urgent: ['Tu as des cloques douloureuses (ta peau te fait mal).', 'Tu vois des croûtes jaunes, ta peau suinte ou tu as des boutons remplis de pus.', 'Ta peau est enflée ou chaude.', 'Ton eczéma empire soudainement ou s’agrandit.', 'Tu as de la fièvre ou tu te sens malade.'],
+  emergencyExample: "Appelle le 911 si tu as de la difficulté à respirer, ou si ton visage ou tes lèvres enflent.",
   urgentNote: 'Ce sont peut-être des signes d’infection, ou d’un problème plus grave appelé eczéma herpétique. Consulte rapidement un médecin.',
   treatment: 'Un médecin peut prescrire des traitements, comme une crème à la cortisone. Les soins doux et naturels complètent ces traitements : ils ne les remplacent pas. Suis le plan de ton médecin.',
   help: 'Parles-en à un adulte de confiance.',
@@ -274,6 +304,9 @@ export const QUIZ = [
   { q: 'L’eczéma est-il contagieux ?', a: ['Oui', 'Non', 'Seulement en hiver'], c: 1, why: 'Non, l’eczéma n’est pas contagieux.', src: ['nhs', 'nea-ecz'] },
   { q: 'Ta peau suinte, a des croûtes jaunes et tu as de la fièvre. Que fais-tu ?', a: ['J’attends que ça passe', 'Je mets plus d’huile essentielle', 'Je consulte rapidement un médecin'], c: 2, why: 'Ces signes peuvent indiquer une infection ou un eczéma herpétique : il faut consulter rapidement.', src: ['nhs'] },
   { q: 'Les soins naturels remplacent-ils le traitement prescrit par un médecin ?', a: ['Oui', 'Non, ils le complètent', 'Seulement l’été'], c: 1, why: 'Les soins doux complètent le traitement du médecin, sans le remplacer.', src: ['aad-derms'] },
+  {"q": "Qu’a trouvé une étude qui comparait un bain tous les jours à un bain par semaine ?", "a": ["Le bain quotidien aggravait toujours l’eczéma", "Le bain hebdomadaire faisait disparaître l’eczéma", "Aucune différence dans les symptômes"], "c": 2, "why": "L’étude de 2026 n’a trouvé aucune différence dans les symptômes. Prends des bains courts et tièdes, puis hydrate ta peau.", "src": ["bath-freq", "nea-moist"]},
+  {"q": "Que faut-il faire avant d’appliquer de l’huile de tournesol sur ta peau ?", "a": ["Faire le test sur ton avant-bras", "La mélanger avec de l’huile d’olive", "En mettre tout de suite partout"], "c": 0, "why": "Fais d’abord le test sur ton avant-bras. Arrête si ta peau rougit ou démange.", "src": ["olive-sunflower", "esc-alt", "aad-test"]},
+  {"q": "Une crème vendue comme « naturelle » peut-elle cacher un médicament ?", "a": ["Non, jamais", "Oui, certaines contenaient des stéroïdes non indiqués", "Seulement si elle sent mauvais"], "c": 1, "why": "Certaines crèmes vendues comme étant à base de plantes contenaient de puissants corticostéroïdes non indiqués. Demande à un médecin ou à un pharmacien avant de changer un traitement.", "src": ["hidden-steroids", "aad-guidelines-2026"]},
 ];
 
 // ---------- Anti-grattage ----------
@@ -305,4 +338,343 @@ export const FLARE = {
     { id: 'journal', icon: 'notebook', tint: 'sky', title: 'Note cette poussée dans ton journal', text: ['Note comment va ta peau et ce qui semble avoir déclenché la poussée. Tu pourras revenir ici ensuite.'], links: [['#/suivi', 'Ouvrir mon journal', 'fl-journal']], src: ['esc-about', 'aad-adtx'] },
     { id: 'consulter', icon: 'stetho', tint: 'peach', title: 'Vérifie les signes urgents', text: [], urgent: true, src: ['nhs', 'derm-herp', 'aad-weep', 'qc-811'] },
   ],
+};
+
+// ---------- Traitements naturels : ce que dit la science ----------
+export const SCIENCE = {
+  "ui": {
+    "title": "Traitements naturels : ce que dit la science",
+    "intro": "Tu as vu un truc sur les réseaux sociaux ? Regardons ensemble ce que disent les études, sans stress.",
+    "entry": "Ce que disent les études et les mythes à connaître",
+    "tabs": "Choisir un sujet",
+    "openAll": "Tout ouvrir",
+    "closeAll": "Tout fermer",
+    "gameTitle": "Prouvé ? Devine en touchant",
+    "gameIntro": "Où placerais-tu ce remède ou cette idée ? C’est juste pour le plaisir, rien n’est enregistré.",
+    "card": "Fiche",
+    "of": "sur",
+    "right": "Bien deviné !",
+    "wrong": "Pas tout à fait.",
+    "next": "Fiche suivante",
+    "finish": "Terminer",
+    "done": "Tu as vu les trois fiches.",
+    "restart": "Recommencer",
+    "footer": "Les soins doux complètent ton traitement prescrit. Ils ne le remplacent pas.",
+    "guessLabel": "Choisir où placer cette fiche",
+    "bleachShort": "Seulement sur l’avis d’un médecin"
+  },
+  "groups": [
+    {
+      "id": "preuves",
+      "label": "Preuves",
+      "intro": "Certains soins sont bien appuyés par la recherche, d’autres sont seulement prometteurs. Ouvre une fiche pour lire les détails et voir ses sources."
+    },
+    {
+      "id": "pas-prouve",
+      "label": "Pas prouvé",
+      "intro": "Il n’y a pas assez de bonnes preuves que ces produits aident contre l’eczéma. Parfois, c’est parce qu’il manque encore de recherches."
+    },
+    {
+      "id": "mythes",
+      "label": "Mythes",
+      "intro": "Ces idées circulent beaucoup en ligne. Voici ce qu’il faut savoir avant de les essayer."
+    }
+  ],
+  "items": [
+    {
+      "id": "ceramides",
+      "group": "preuves",
+      "icon": "droplets",
+      "badge": "Confirmé",
+      "title": "Crèmes aux céramides sans parfum",
+      "text": [
+        "Les hydratants sont fortement recommandés. Les céramides sont des gras naturellement présents dans la peau. Une crème aux céramides sans parfum est une bonne option, mais une crème ordinaire sans parfum convient aussi.",
+        "Une analyse de plusieurs études a trouvé seulement un très petit avantage des céramides par rapport aux autres hydratants. Pas besoin d’une crème chère."
+      ],
+      "src": [
+        "aad-guidelines-2026",
+        "ceramides",
+        "nea-moist"
+      ],
+      "link": [
+        "#/soulager/trempe",
+        "Voir « trempe et scelle »"
+      ]
+    },
+    {
+      "id": "bains",
+      "group": "preuves",
+      "icon": "wash",
+      "badge": "Confirmé",
+      "title": "Fréquence des bains et des douches",
+      "text": [
+        "Une étude de 2026 auprès de 438 personnes n’a trouvé aucune différence dans les symptômes entre un bain ou une douche par semaine et un bain ou une douche tous les jours. Les recherches précédentes ne montraient pas non plus qu’un bain quotidien aggrave l’eczéma.",
+        "Choisis la fréquence qui te convient. Garde ton bain ou ta douche court et tiède, puis hydrate ta peau."
+      ],
+      "src": [
+        "bath-freq",
+        "bath-daily"
+      ],
+      "link": [
+        "#/soulager/bain",
+        "Voir les bains et les douches"
+      ]
+    },
+    {
+      "id": "tournesol",
+      "group": "preuves",
+      "icon": "sun",
+      "badge": "Prometteur",
+      "title": "Huile de tournesol",
+      "text": [
+        "Dans une petite étude chez des adultes, l’huile de tournesol a préservé la barrière de la peau et amélioré l’hydratation, contrairement à l’huile d’olive. Cette étude ne l’a pas testée comme traitement des plaques d’eczéma."
+      ],
+      "src": [
+        "olive-sunflower",
+        "esc-alt",
+        "aad-test"
+      ],
+      "note": "Fais le test sur ton avant-bras avant de l’utiliser. Les aliments appliqués sur la peau peuvent causer une allergie. Arrête si ta peau rougit ou démange.",
+      "link": [
+        "#/soulager/test",
+        "Comment faire le test sur l’avant-bras"
+      ]
+    },
+    {
+      "id": "vitamine-d",
+      "group": "preuves",
+      "icon": "shield",
+      "badge": "Prometteur",
+      "title": "Vitamine D",
+      "text": [
+        "Une analyse publiée en 2024 a regroupé 11 essais auprès de 686 personnes. Les suppléments de vitamine D semblaient réduire la gravité de l’eczéma, mais les résultats variaient d’une étude à l’autre et des études plus longues sont nécessaires."
+      ],
+      "src": [
+        "vitd",
+        "esc-alt"
+      ],
+      "note": "Parle à un pharmacien ou à un médecin avant de prendre un supplément. Tu peux aussi en parler à un parent. Les fortes doses sont dangereuses."
+    },
+    {
+      "id": "javel",
+      "group": "preuves",
+      "icon": "info",
+      "badge": "Soin médical",
+      "title": "Bains à l’eau de Javel très diluée",
+      "text": [
+        "Ce n’est pas un remède naturel. C’est un soin médical qu’un médecin peut proposer pour un eczéma modéré à grave. Des études ont trouvé une amélioration, alors que des résultats plus anciens étaient moins clairs.",
+        "Ces explications servent seulement à t’informer, si ton médecin t’en parle."
+      ],
+      "src": [
+        "aad-adtx",
+        "aad-guidelines-2026",
+        "bleach"
+      ],
+      "note": "Seulement si un médecin le recommande, et ne l’essaie jamais seule. Ne remplace pas tes soins habituels par ces bains."
+    },
+    {
+      "id": "probiotiques",
+      "group": "pas-prouve",
+      "icon": "search",
+      "badge": "Pas prouvé",
+      "title": "Probiotiques",
+      "text": [
+        "Les études ont trouvé de petits effets qui varient. Une analyse de 2026 portant sur des études chez des enfants n’a pas pu confirmer l’utilité réelle des probiotiques pour traiter l’eczéma."
+      ],
+      "src": [
+        "probiotics-2026",
+        "probiotics-2025"
+      ]
+    },
+    {
+      "id": "omega-3",
+      "group": "pas-prouve",
+      "icon": "search",
+      "badge": "Pas prouvé",
+      "title": "Oméga-3 et huile de poisson",
+      "text": [
+        "Une revue de 2026 n’a trouvé que deux petits essais de traitement. Ils suggèrent un bienfait possible chez l’enfant, mais ce n’est pas suffisant pour recommander les oméga-3 contre l’eczéma."
+      ],
+      "src": [
+        "omega3",
+        "nccih-skin"
+      ]
+    },
+    {
+      "id": "onagre",
+      "group": "pas-prouve",
+      "icon": "search",
+      "badge": "Pas prouvé",
+      "title": "Huile d’onagre",
+      "text": [
+        "Les preuves sur l’huile d’onagre pour traiter l’eczéma sont contradictoires ou inexistantes. On ne la recommande pas pour soulager l’eczéma."
+      ],
+      "src": [
+        "nccih-skin",
+        "aad-food"
+      ]
+    },
+    {
+      "id": "soie",
+      "group": "pas-prouve",
+      "icon": "shirt",
+      "badge": "Pas prouvé",
+      "title": "Vêtements en soie",
+      "text": [
+        "Un essai chez des enfants ayant un eczéma modéré à grave n’a montré aucune amélioration avec des vêtements de soie spéciaux. La soie reste un tissu doux possible, mais inutile d’en acheter pour l’eczéma."
+      ],
+      "src": [
+        "silk",
+        "nice"
+      ]
+    },
+    {
+      "id": "suif",
+      "group": "pas-prouve",
+      "icon": "search",
+      "badge": "Pas prouvé",
+      "title": "Suif de bœuf",
+      "text": [
+        "Des revues publiées en 2024 et en 2025 ont trouvé peu de données cliniques solides. Beaucoup de publications qui vantent le suif de bœuf ont un intérêt commercial."
+      ],
+      "src": [
+        "tallow-2024",
+        "tallow-2025"
+      ]
+    },
+    {
+      "id": "karite",
+      "group": "pas-prouve",
+      "icon": "leaf",
+      "badge": "Pas prouvé",
+      "title": "Beurre de karité",
+      "text": [
+        "Une étude auprès de 34 enfants a testé une crème contenant un extrait de karité. La crème était bien acceptée, mais l’étude n’avait pas de groupe de comparaison. Elle ne prouve pas que le karité pur soigne l’eczéma.",
+        "Un beurre de karité simple et sans parfum peut servir d’hydratant, après un test sur l’avant-bras."
+      ],
+      "src": [
+        "shea",
+        "aad-test"
+      ]
+    },
+    {
+      "id": "aloes",
+      "group": "pas-prouve",
+      "icon": "leaf",
+      "badge": "Pas prouvé",
+      "title": "Aloès",
+      "text": [
+        "Il n’y a pas assez de preuves pour dire que l’aloès aide contre l’eczéma. Le gel est généralement bien toléré, mais il peut parfois brûler ou causer une éruption. Pour calmer la peau qui démange, tu peux utiliser une compresse fraîche."
+      ],
+      "src": [
+        "aloe",
+        "esc-alt"
+      ]
+    },
+    {
+      "id": "miel",
+      "group": "pas-prouve",
+      "icon": "search",
+      "badge": "Pas prouvé",
+      "title": "Miel sur la peau",
+      "text": [
+        "Le miel de manuka a amélioré les plaques chez 14 adultes en 7 jours, mais cette étude n’avait pas de groupe de comparaison. Un autre essai auprès de 15 adultes n’a trouvé aucune différence entre le miel de kanuka et une crème. Les preuves sont faibles et contradictoires, et le miel peut irriter la peau."
+      ],
+      "src": [
+        "honey-manuka",
+        "honey-kanuka"
+      ]
+    },
+    {
+      "id": "adoucisseurs",
+      "group": "pas-prouve",
+      "icon": "wash",
+      "badge": "Pas prouvé",
+      "title": "Adoucisseurs d’eau",
+      "text": [
+        "Un essai chez des enfants n’a trouvé aucun bienfait supplémentaire des adoucisseurs d’eau. Les recommandations britanniques ne les conseillent pas pour l’eczéma. L’essai portait sur les adoucisseurs d’eau, pas sur tous les filtres."
+      ],
+      "src": [
+        "softener",
+        "nice"
+      ]
+    },
+    {
+      "id": "mythe-regimes",
+      "group": "mythes",
+      "icon": "ban",
+      "badge": "Mythe risqué",
+      "title": "Couper des aliments ou manger seulement de la viande enlève l’eczéma.",
+      "text": [
+        "Le régime carnivore, ou le retrait du gluten, du lait ou des huiles de graines, règle rarement l’eczéma. Des restrictions importantes peuvent causer des carences et une perte de poids, et nuire à ta croissance. Ne change pas ton alimentation comme ça sans en parler à un médecin."
+      ],
+      "src": [
+        "aad-food",
+        "esc-about"
+      ]
+    },
+    {
+      "id": "mythe-nigelle",
+      "group": "mythes",
+      "icon": "ban",
+      "badge": "Mythe risqué",
+      "title": "L’huile de nigelle soigne l’eczéma.",
+      "text": [
+        "L’huile de nigelle, aussi appelée huile de cumin noir, a causé de graves réactions de la peau. Trois personnes ont dû être hospitalisées."
+      ],
+      "src": [
+        "nigella"
+      ]
+    },
+    {
+      "id": "mythe-olive",
+      "group": "mythes",
+      "icon": "ban",
+      "badge": "Mythe risqué",
+      "title": "L’huile d’olive est douce pour la peau parce qu’elle est naturelle.",
+      "text": [
+        "Après 4 semaines d’application sur la peau, l’huile d’olive a abîmé la barrière de la peau et causé de légères rougeurs chez des adultes, avec ou sans antécédents d’eczéma. On parle ici de l’appliquer sur la peau : il n’y a aucun problème à en manger."
+      ],
+      "src": [
+        "olive-sunflower",
+        "esc-alt"
+      ]
+    },
+    {
+      "id": "mythe-intestin",
+      "group": "mythes",
+      "icon": "search",
+      "badge": "Mythe",
+      "title": "L’eczéma vient toujours de l’intestin.",
+      "text": [
+        "L’eczéma ne s’explique pas toujours par l’intestin ou par un manque de vitamines. Les gènes et des facteurs de l’environnement jouent un rôle. Certains suppléments ont montré des résultats prometteurs, mais aucun n’a démontré qu’il fait disparaître l’eczéma."
+      ],
+      "src": [
+        "esc-about",
+        "nea-ecz",
+        "esc-alt",
+        "nccih-skin"
+      ]
+    },
+    {
+      "id": "mythe-remplacement",
+      "group": "mythes",
+      "icon": "ban",
+      "badge": "Mythe risqué",
+      "title": "Le suif ou une crème naturelle peut remplacer le traitement prescrit.",
+      "text": [
+        "Les dermatologues recommandent fortement les traitements prescrits. Le suif de bœuf n’a pas prouvé son efficacité contre l’eczéma, et certaines crèmes vendues comme naturelles ou à base de plantes contenaient en cachette des corticostéroïdes puissants (des stéroïdes). Parle à un médecin ou à un pharmacien avant de changer un traitement."
+      ],
+      "src": [
+        "aad-guidelines-2026",
+        "tallow-2025",
+        "hidden-steroids"
+      ]
+    }
+  ],
+  "guess": [
+    "tournesol",
+    "miel",
+    "mythe-olive"
+  ]
 };

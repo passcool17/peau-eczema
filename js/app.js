@@ -1,5 +1,6 @@
 import { avatarArt } from './avatar.js';
-import { VERSION, OTHER_APP, SOURCES, UNDERSTAND, WORDS, SOOTHE, OAT, AVOID, PATCH, CONSULT, ROUTINE, J_METRICS, J_LEVELS, J_NONE, J_SLEEP, J_TRIGGERS, J_DID, QUIZ, ANTI, FLARE, WORD_SRC } from './data.js';
+import { VERSION, OTHER_APP, SOURCES, UNDERSTAND, WORDS, SOOTHE, OAT, AVOID, PATCH, CONSULT, ROUTINE, J_METRICS, J_LEVELS, J_NONE, J_SLEEP, J_TRIGGERS, J_DID, QUIZ, ANTI, FLARE, WORD_SRC, SCIENCE } from './data.js';
+import { createScience } from './science.js';
 import { createGuides } from './guide.js';
 
 // ---------- icônes (style Lucide, SVG local) ----------
@@ -86,6 +87,8 @@ const G = createGuides({
   disclaimerBox: () => disclaimerBox(),
 });
 
+const S = createScience({ $, main, icon, esc, srcLine, buzz, announce, heroArt: () => heroArt(), disclaimerBox: () => disclaimerBox() });
+
 // ---------- feuille du bas ----------
 const sheet = $('#sheet');
 let sheetOpener = null;
@@ -137,7 +140,7 @@ function wordsHtml() {
 function consultHtml(page = false) {
   return '<section class="card stack consult" aria-labelledby="consult-title">' + (page ? '<h1' : '<h2') + ' id="consult-title" class="row">' + icon('stetho') + ' ' + CONSULT.title + (page ? '</h1>' : '</h2>') +
     '<h2 class="h3">Parle à un médecin si :</h2><ul class="list">' + CONSULT.doctor.map((x) => '<li>' + icon('check') + '<span>' + esc(x) + '</span></li>').join('') + '</ul>' +
-    '<div class="urgent"><h2 class="row h3">' + icon('alert') + ' Consulte rapidement si :</h2><ul class="list">' + CONSULT.urgent.map((x) => '<li>' + icon('alert') + '<span>' + esc(x) + '</span></li>').join('') + '</ul><p>' + esc(CONSULT.urgentNote) + '</p></div>' + G.helpHtml() +
+    '<div class="urgent"><h2 class="row h3">' + icon('alert') + ' Consulte rapidement si :</h2><ul class="list">' + CONSULT.urgent.map((x) => '<li>' + icon('alert') + '<span>' + esc(x) + '</span></li>').join('') + '</ul><p>' + esc(CONSULT.urgentNote) + '</p><p class="urgent-911"><strong>' + esc(CONSULT.emergencyExample) + '</strong></p></div>' + G.helpHtml() +
     '<p class="callout">' + esc(CONSULT.treatment) + '</p>' + srcLine(CONSULT.src) + '</section>';
 }
 function otherAppCard() {
@@ -189,9 +192,10 @@ function viewHome() {
       '<a class="stat" href="#/routine"><span class="k">Routine d’aujourd’hui</span><span class="v">' + n + ' sur ' + routineIds.length + '</span>' +
         '<span class="meter" aria-hidden="true"><span style="transform:scaleX(' + (n / routineIds.length) + ')"></span></span><span class="small muted">Matin, soir et après le bain</span></a>' +
       '<a class="stat" href="#/suivi"><span class="k">Mon suivi</span><span class="v">' + (logged ? 'Journée notée' : 'À noter') + '</span><span class="small muted">' + pl(journalCount(), 'jour') + ' dans ton journal</span></a>' +
-      '<a class="stat" href="#/quiz"><span class="k">Quiz</span><span class="v">' + (best === null || best === undefined ? 'Pas encore essayé' : 'Record : ' + best + '/' + QUIZ.length) + '</span><span class="small muted">' + QUIZ.length + ' questions, avec explications</span></a>' +
+      '<a class="stat" href="#/quiz"><span class="k">Quiz</span><span class="v">' + (best === null || best === undefined ? 'Pas encore essayé' : 'Record : ' + quizRecord()) + '</span><span class="small muted">' + QUIZ.length + ' questions, avec explications</span></a>' +
     '</div>' +
     '<h2>Explorer</h2>' +
+    S.entry() +
     '<div class="tiles">' + cards.map(([href, ic, tint, t, d]) => '<a class="tile" href="' + href + '"><span class="ico tint-' + tint + '">' + icon(ic) + '</span><strong>' + t + '</strong><span class="d">' + d + '</span></a>').join('') + '</div>' +
     otherAppCard() +
     '<p class="small muted row">' + icon('lock') + ' Aucun compte, aucun suivi en ligne. Ta routine et ton journal restent sur ce téléphone.</p>' +
@@ -213,10 +217,11 @@ function viewSoothe(openId) {
     '<div class="page-head"><h1>Soulager en douceur</h1><p>Des soins simples et naturels. Touche une section pour l’ouvrir.</p></div>' +
     G.itchEntry().replace('href="#/antigrattage"', 'href="#/antigrattage/soulager"') +
     oatCard() +
+    S.entry() +
     SOOTHE.map((s) => sectionHtml(s, s.id === openId)).join('') +
     '<details class="sec" id="sec-eviter"' + (openId === 'eviter' ? ' open' : '') + '><summary><span class="ico tint-rose">' + icon('ban') + '</span><span>Naturel ne veut pas dire doux</span>' + icon('chev', 'chev') + '</summary>' +
       '<div class="sec-body"><p>Certains remèdes « naturels » irritent une peau déjà fragile. Mieux vaut les éviter :</p><ul class="avoid-list">' +
-      AVOID.map(([h, t, src]) => '<li><strong class="row">' + icon('ban') + ' ' + esc(h) + '</strong><span>' + esc(t) + '</span>' + srcLine(src) + '</li>').join('') + '</ul></div></details>' +
+      AVOID.map(([h, t, src]) => '<li><strong class="row">' + icon('ban') + ' ' + esc(h) + '</strong><span>' + esc(t) + '</span>' + srcLine(src) + '</li>').join('') + '</ul>' + S.link() + '</div></details>' +
     '<details class="sec" id="sec-test"' + (openId === 'test' ? ' open' : '') + '><summary><span class="ico tint-sand">' + icon('hand') + '</span><span>' + PATCH.title + '</span>' + icon('chev', 'chev') + '</summary>' +
       '<div class="sec-body"><ol class="steps">' + PATCH.steps.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>' + srcLine(PATCH.src) + '</div></details>' +
     '<a class="card row prod-link" href="#/routine"><span class="ico tint-peach">' + icon('list') + '</span><span class="t"><strong>Ma routine du jour</strong><span class="d small muted">Matin, soir et après le bain</span></span>' + icon('right') + '</a>' +
@@ -447,10 +452,12 @@ function viewRoutine() {
 
 // ---------- quiz ----------
 let quiz = null;
+const quizRecord = () => store.quizBest + '/' + (store.quizTotal || 13);
 function viewQuiz() {
   if (!quiz) return '<div class="view" data-view="quiz"><div class="page-head"><h1>Quiz</h1><p>' + QUIZ.length + ' questions pour vérifier ce que tu as compris.</p></div>' +
     '<section class="card stack center"><span class="big-ico">' + icon('quiz') + '</span>' +
-    (store.quizBest !== null && store.quizBest !== undefined ? '<p>Ton record : <strong>' + store.quizBest + '/' + QUIZ.length + '</strong></p>' : '<p>Pas encore essayé.</p>') +
+    (store.quizBest !== null && store.quizBest !== undefined ? '<p>Ton record : <strong>' + quizRecord() + '</strong></p>' : '<p>Pas encore essayé.</p>') +
+    (Number.isInteger(store.quizLegacyBest) ? '<p class="small muted">Ancien record : ' + store.quizLegacyBest + '/' + (store.quizLegacyTotal || 13) + '</p>' : '') +
     '<button type="button" class="btn" id="q-start">' + icon('play') + ' Commencer le quiz</button></section>' + disclaimerBox() + '</div>';
   if (quiz.i >= QUIZ.length) {
     const s = quiz.score;
@@ -476,6 +483,7 @@ function usedBy(id) {
   if (OAT.src.includes(id)) out.push('Bain d’avoine');
   if (PATCH.src.includes(id)) out.push('Soulager : ' + PATCH.title);
   if (CONSULT.src.includes(id)) out.push(CONSULT.title);
+  scan(SCIENCE.items, SCIENCE.ui.title);
   if (ANTI.src.includes(id) || ANTI.steps.some((x) => x.src.includes(id))) out.push('Ça pique ?');
   if (FLARE.steps.some((x) => x.src.includes(id))) out.push('Plan de poussée');
   if (Object.values(WORD_SRC).some((x) => x.src.includes(id))) out.push('Comprendre : mots à connaître');
@@ -507,7 +515,7 @@ function viewConsult() {
 const TABS = [
   ['#/', 'home', 'Accueil', 'Accueil', ['home', 'about', 'sources', 'consult']],
   ['#/comprendre', 'book', 'Comprendre', 'Comprendre', ['understand']],
-  ['#/soulager', 'leaf', 'Soulager', 'Soulager', ['soothe', 'oat', 'antigrattage', 'poussee']],
+  ['#/soulager', 'leaf', 'Soulager', 'Soulager', ['soothe', 'oat', 'antigrattage', 'poussee', 'science']],
   ['#/suivi', 'notebook', 'Suivi', 'Mon suivi', ['journal', 'routine']],
   ['#/quiz', 'quiz', 'Quiz', 'Quiz', ['quiz']],
 ];
@@ -534,6 +542,7 @@ function render() {
   else if (a === 'apropos') { html = viewAbout(); view = 'about'; title = 'À propos'; }
   else if (a === 'antigrattage') { html = G.viewAnti(); view = 'antigrattage'; title = 'Ça pique ?'; }
   else if (a === 'poussee') { html = G.viewFlare(); view = 'poussee'; title = 'Plan de poussée'; }
+  else if (a === 'science') { html = S.view(b, previousRoute); view = 'science'; title = SCIENCE.ui.title; }
   else if (a === 'consulter') { html = viewConsult(); view = 'consult'; title = 'Quand consulter'; }
   else { html = viewHome(); }
   const swap = () => { main.innerHTML = html; };
@@ -577,6 +586,7 @@ main.addEventListener('click', (e) => {
   const t = e.target.closest('button, a');
   if (!t) return;
   if (G.click(t)) return;
+  if (S.click(t)) return;
   if (t.dataset.word) {
     const [w, d] = WORDS[t.dataset.word];
     const info = WORD_SRC[t.dataset.word];
@@ -634,7 +644,14 @@ main.addEventListener('click', (e) => {
   }
   if (t.id === 'q-next') {
     quiz.i++; quiz.picked = null; buzz();
-    if (quiz.i >= QUIZ.length) { store.quizLast = quiz.score; store.quizBest = Math.max(store.quizBest ?? 0, quiz.score); save(); }
+    if (quiz.i >= QUIZ.length) { store.quizLast = quiz.score;
+      if (store.quizBest !== null && store.quizBest !== undefined && (store.quizTotal || 13) !== QUIZ.length) {
+        store.quizLegacyBest = store.quizBest;
+        store.quizLegacyTotal = store.quizTotal || 13;
+        store.quizBest = quiz.score;
+      } else store.quizBest = Math.max(store.quizBest ?? 0, quiz.score);
+      store.quizTotal = QUIZ.length;
+      save(); }
     main.innerHTML = viewQuiz();
     ($('#q-title') || $('.score-big'))?.focus?.({ preventScroll: true });
     window.scrollTo(0, 0);

@@ -144,7 +144,7 @@ export function createGuides(h) {
     const s = FLARE.steps[flare.i];
     const n = FLARE.steps.length;
     const links = (s.links || []).map(([href, label, id]) => '<a class="btn secondary block"' + (id ? ' id="' + id + '"' : '') + ' href="' + href + '">' + esc(label) + ' ' + icon('right') + '</a>').join('');
-    const urgent = s.urgent ? '<div class="urgent"><h3>Consulte rapidement si :</h3><ul class="list">' + CONSULT.urgent.map((x) => '<li>' + icon('alert') + '<span>' + esc(x) + '</span></li>').join('') + '</ul><p>' + esc(CONSULT.urgentNote) + '</p></div>' +
+    const urgent = s.urgent ? '<div class="urgent"><h3>Consulte rapidement si :</h3><ul class="list">' + CONSULT.urgent.map((x) => '<li>' + icon('alert') + '<span>' + esc(x) + '</span></li>').join('') + '</ul><p>' + esc(CONSULT.urgentNote) + '</p><p class="urgent-911"><strong>' + esc(CONSULT.emergencyExample) + '</strong></p></div>' +
       '<a class="btn block" href="#/consulter">' + icon('stetho') + ' Quand consulter</a>' + helpHtml() : '';
     return '<div class="view" data-view="poussee"><a class="back" href="' + h.flareBack() + '">' + icon('left') + ' ' + (h.flareBack() === '#/suivi' ? 'Mon suivi' : 'Accueil') + '</a>' +
       '<div class="page-head"><h1>Plan de poussée</h1><p>' + esc(FLARE.intro) + '</p></div>' +

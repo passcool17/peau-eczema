@@ -4,6 +4,7 @@ let fail = 0;
 const norm = (u) => new URL(u).href.replace(/\/$/, '');
 for (const s of SOURCES) {
   try {
+    if (s.url.includes('eutils.ncbi.nlm.nih.gov')) await new Promise((r) => setTimeout(r, 450));
     const r = await fetch(s.url, { headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 12) Chrome/120' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
     await r.arrayBuffer();
     const moved = norm(r.url) !== norm(s.url);

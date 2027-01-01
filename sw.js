@@ -1,8 +1,8 @@
 // Service worker de « Peau & Eczéma · soins doux ». Change VERSION à chaque publication.
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const CACHE = 'peau-eczema-' + VERSION;
 const SHELL = [
-  './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js', 'js/data.js', 'js/avatar.js', 'js/guide.js',
+  './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js', 'js/data.js', 'js/avatar.js', 'js/guide.js', 'js/science.js',
   'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'og-card.png',
 ];
