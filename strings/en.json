@@ -9,5 +9,33 @@
     "quiz": "Quiz"
   },
   "disclaimer": "Educational app, not medical advice. Gentle care complements a doctor's treatment; it does not replace it.",
-  "note": "Working strings file. The released interface is in French."
+  "note": "Working strings file. The released interface is in French.",
+  "v1_1_0": {
+    "itchEntry": "Does it itch? Gentle gestures instead of scratching, with a timer.",
+    "itchSteps": [
+      "Gently clench your fists for 30 seconds.",
+      "Gently pat or pinch the skin around the itchy area.",
+      "Apply a cool compress.",
+      "Apply your moisturizer.",
+      "Keep your hands busy.",
+      "Breathe gently."
+    ],
+    "victory": "I resisted",
+    "scratched": "I scratched a little",
+    "gentle": "It's okay. Eczema really itches. It's not your fault.",
+    "counter": "My little victories: today and total",
+    "undo": "Undo this victory",
+    "flareEntry": "I'm having a flare",
+    "flareSteps": [
+      "Stay calm",
+      "Apply a cool compress",
+      "Moisturize your skin",
+      "Try not to scratch",
+      "Wear soft clothing",
+      "Note this flare in your log",
+      "Check for urgent signs"
+    ],
+    "help": "Talk to a trusted adult. In Québec, call Info-Santé 811. In an emergency, call 911.",
+    "urgent": "Painful blisters. Yellow crusts."
+  }
 }

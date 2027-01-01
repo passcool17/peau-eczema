@@ -139,7 +139,7 @@ await p.setViewportSize({ width: 412, height: 915 });
 // service worker + hors ligne
 await go('#/');
 const swState = await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; return { scope: r.scope, keys: await caches.keys() }; });
-ok(swState.keys.includes('peau-eczema-1.0.0'), 'SW : cache ' + swState.keys.join(','));
+ok(swState.keys.includes('peau-eczema-1.1.0'), 'SW : cache ' + swState.keys.join(','));
 await p.waitForTimeout(800);
 await ctx.setOffline(true);
 await p.goto(base + '#/soulager', { waitUntil: 'load' }).catch(() => {});
@@ -155,7 +155,7 @@ await ctx.setOffline(false);
 // axe
 const axeSrc = fs.readFileSync('/workspace/pilier-work/node_modules/axe-core/axe.min.js', 'utf8');
 let viol = 0;
-for (const h of ['#/', '#/comprendre', '#/soulager', '#/suivi', '#/quiz', '#/avoine', '#/routine', '#/sources', '#/apropos', '#/consulter']) {
+for (const h of ['#/', '#/comprendre', '#/soulager', '#/suivi', '#/quiz', '#/avoine', '#/routine', '#/sources', '#/apropos', '#/consulter', '#/antigrattage', '#/poussee']) {
   await go(h);
   await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   await p.addScriptTag({ content: axeSrc });

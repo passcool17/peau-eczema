@@ -1,5 +1,6 @@
 import { avatarArt } from './avatar.js';
-import { VERSION, OTHER_APP, SOURCES, UNDERSTAND, WORDS, SOOTHE, OAT, AVOID, PATCH, CONSULT, ROUTINE, J_METRICS, J_LEVELS, J_SLEEP, J_TRIGGERS, J_DID, QUIZ } from './data.js';
+import { VERSION, OTHER_APP, SOURCES, UNDERSTAND, WORDS, SOOTHE, OAT, AVOID, PATCH, CONSULT, ROUTINE, J_METRICS, J_LEVELS, J_NONE, J_SLEEP, J_TRIGGERS, J_DID, QUIZ, ANTI, FLARE, WORD_SRC } from './data.js';
+import { createGuides } from './guide.js';
 
 // ---------- icônes (style Lucide, SVG local) ----------
 const P = {
@@ -34,6 +35,7 @@ const P = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   notebook: '<path d="M8 2v4M16 2v4"/><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M8 11h8M8 16h5"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
   snow: '<path d="M12 2v20"/><path d="m4.9 6 14.2 12"/><path d="m4.9 18 14.2-12"/><path d="m9 4 3 2 3-2"/><path d="m9 20 3-2 3 2"/>',
@@ -72,7 +74,17 @@ function load() {
   catch { return { days: {}, quizBest: null, quizLast: null }; }
 }
 let store = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch { return false; } }
+
+const G = createGuides({
+  $, main, icon, esc, srcLine, buzz, announce, today, save,
+  iconPath: (n) => P[n] || '',
+  getStore: () => store,
+  sync: () => { store = load(); },
+  route: () => parseHash(),
+  flareBack: () => G.flareBack(),
+  disclaimerBox: () => disclaimerBox(),
+});
 
 // ---------- feuille du bas ----------
 const sheet = $('#sheet');
@@ -93,6 +105,7 @@ sheet.addEventListener('pointerdown', (e) => { if (e.target.closest('.sheet-grip
 sheet.addEventListener('pointermove', (e) => { if (dragY !== null) { const dy = Math.max(0, e.clientY - dragY); sheet.style.transform = 'translateY(' + dy + 'px)'; } });
 sheet.addEventListener('pointerup', (e) => { if (dragY === null) return; const dy = e.clientY - dragY; dragY = null; sheet.style.transform = ''; if (dy > 80) closeSheet(); });
 sheet.addEventListener('pointercancel', () => { dragY = null; sheet.style.transform = ''; });
+sheet.addEventListener('click', (e) => { if (e.target.closest('#sheet-body a')) closeSheet(); });
 $('#about-btn').innerHTML = icon('info');
 
 // ---------- blocs communs ----------
@@ -108,7 +121,7 @@ function heroArt() {
 }
 function blockHtml(b) {
   if (b.type === 'steps') return '<ol class="steps">' + b.items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>';
-  if (b.type === 'list') return '<ul class="trig-list">' + b.items.map(([h, t]) => '<li><strong>' + esc(h) + '</strong><span>' + esc(t) + '</span></li>').join('') + '</ul>';
+  if (b.type === 'list') return '<ul class="trig-list">' + b.items.map(([h, t, src]) => '<li><strong>' + esc(h) + '</strong><span>' + esc(t) + '</span>' + (Array.isArray(src) ? srcLine(src) : '') + '</li>').join('') + '</ul>';
   if (b.type === 'callout') return '<p class="callout">' + esc(b.text) + '</p>';
   if (b.type === 'link') return '<a class="btn secondary" href="' + b.href + '">' + esc(b.text) + ' ' + icon('external') + '</a>';
   if (b.type === 'breath') return '<div class="breath stack"><p>' + esc(b.text) + '</p><div class="breath-stage" aria-hidden="true"><span class="breath-circle" id="breath-circle"></span></div><p class="breath-msg" id="breath-msg" role="status">Prête quand tu l’es.</p><button type="button" class="btn secondary" id="breath-toggle">' + icon('wind') + ' Commencer la respiration</button></div>';
@@ -124,7 +137,7 @@ function wordsHtml() {
 function consultHtml(page = false) {
   return '<section class="card stack consult" aria-labelledby="consult-title">' + (page ? '<h1' : '<h2') + ' id="consult-title" class="row">' + icon('stetho') + ' ' + CONSULT.title + (page ? '</h1>' : '</h2>') +
     '<h2 class="h3">Parle à un médecin si :</h2><ul class="list">' + CONSULT.doctor.map((x) => '<li>' + icon('check') + '<span>' + esc(x) + '</span></li>').join('') + '</ul>' +
-    '<div class="urgent"><h2 class="row h3">' + icon('alert') + ' Consulte rapidement si :</h2><ul class="list">' + CONSULT.urgent.map((x) => '<li>' + icon('alert') + '<span>' + esc(x) + '</span></li>').join('') + '</ul><p>' + esc(CONSULT.urgentNote) + '</p></div>' +
+    '<div class="urgent"><h2 class="row h3">' + icon('alert') + ' Consulte rapidement si :</h2><ul class="list">' + CONSULT.urgent.map((x) => '<li>' + icon('alert') + '<span>' + esc(x) + '</span></li>').join('') + '</ul><p>' + esc(CONSULT.urgentNote) + '</p></div>' + G.helpHtml() +
     '<p class="callout">' + esc(CONSULT.treatment) + '</p>' + srcLine(CONSULT.src) + '</section>';
 }
 function otherAppCard() {
@@ -170,6 +183,7 @@ function viewHome() {
       '<p>Comprends ton eczéma, découvre des soins naturels et doux pour le soulager, et note tes journées pour repérer ce qui semble t’aider.</p>' +
     '</div>' + heroArt() + '</div>' +
     '<a class="btn" href="#/soulager">Voir les soins doux ' + icon('right') + '</a></section>' +
+    '<div class="quick-entries">' + G.itchEntry() + G.flareEntry() + '</div>' +
     disclaimerBox() +
     '<div class="stats">' +
       '<a class="stat" href="#/routine"><span class="k">Routine d’aujourd’hui</span><span class="v">' + n + ' sur ' + routineIds.length + '</span>' +
@@ -197,6 +211,7 @@ function oatCard() {
 function viewSoothe(openId) {
   return '<div class="view" data-view="soothe">' +
     '<div class="page-head"><h1>Soulager en douceur</h1><p>Des soins simples et naturels. Touche une section pour l’ouvrir.</p></div>' +
+    G.itchEntry().replace('href="#/antigrattage"', 'href="#/antigrattage/soulager"') +
     oatCard() +
     SOOTHE.map((s) => sectionHtml(s, s.id === openId)).join('') +
     '<details class="sec" id="sec-eviter"' + (openId === 'eviter' ? ' open' : '') + '><summary><span class="ico tint-rose">' + icon('ban') + '</span><span>Naturel ne veut pas dire doux</span>' + icon('chev', 'chev') + '</summary>' +
@@ -280,7 +295,7 @@ setInterval(() => {
 // ---------- respiration ----------
 let breath = { timer: 0, step: 0 };
 const BREATH = [];
-for (let i = 0; i < 5; i++) BREATH.push(['in', 4], ['out', 6]);
+for (let i = 0; i < 5; i++) BREATH.push(['in', 5], ['out', 5]);
 function stopBreath() { clearTimeout(breath.timer); breath.timer = 0; }
 function breathStep() {
   const c = $('#breath-circle'), m = $('#breath-msg'), b = $('#breath-toggle');
@@ -315,7 +330,7 @@ const jScore = (e) => J_METRICS.reduce((a, [k]) => a + (Number.isInteger(e[k]) ?
 function journalCount() { return Object.values(journal()).filter(jLogged).length; }
 function jLoggedToday() { return jLogged(journal()[today()]); }
 function journalDays(n) { const out = []; for (let i = n - 1; i >= 0; i--) out.push(shiftDay(today(), -i)); return out; }
-const levelLabel = (k, v) => (k === 'z' ? J_SLEEP : J_LEVELS)[v];
+const levelLabel = (k, v) => k === 'z' ? J_SLEEP[v] : ((v === 0 && J_NONE[k]) || J_LEVELS[v]);
 
 function journalChartHtml() {
   const j = journal();
@@ -375,8 +390,9 @@ function chipGroup(legend, field, list, e) {
 function viewJournal() {
   const e = journalEntry();
   const n = journalCount();
+  const hasData = n > 0 || G.total() > 0;
   return '<div class="view" data-view="journal">' +
-    '<div class="page-head"><h1>Mon suivi</h1><p>Note ta journée en quelques touchers : un toucher par ligne.</p></div>' +
+    '<div class="page-head"><h1>Mon suivi</h1><p>Note ta journée en quelques touchers : un toucher par ligne.</p></div>' + G.resumeCard() + G.flareEntry() +
     '<section class="card stack" aria-labelledby="j-today"><h2 id="j-today">Aujourd’hui, ' + fmtDay(today()) + '</h2>' +
       J_METRICS.map(([k, name]) => '<fieldset class="jrow"><legend>' + name + '</legend><div class="jlevels" role="group">' +
         [0, 1, 2, 3].map((v) => '<button type="button" class="jlevel" data-jk="' + k + '" data-jv="' + v + '" aria-pressed="' + (e[k] === v) + '"><span class="jdot" aria-hidden="true" data-l="' + v + '"></span>' + esc(levelLabel(k, v)) + '</button>').join('') +
@@ -388,18 +404,19 @@ function viewJournal() {
     '<section class="card stack" aria-labelledby="j-chart-title"><div class="row between"><h2 id="j-chart-title">Mes derniers jours</h2>' +
       '<div class="seg small-seg" role="group" aria-label="Période du graphique"><button type="button" data-jrange="14" aria-pressed="' + (journalRange === 14) + '">14 jours</button><button type="button" data-jrange="30" aria-pressed="' + (journalRange === 30) + '">30 jours</button></div></div>' +
       '<div id="j-chart">' + journalChartHtml() + '</div></section>' +
+    G.journalCard() +
     '<section class="card stack" aria-labelledby="j-help-title"><h2 id="j-help-title">Ce qui semble aider ou irriter</h2><div id="j-help">' + journalHelpHtml() + '</div></section>' +
     '<section class="card stack"><h2>Mes données du journal</h2>' +
-      '<p class="small muted row">' + icon('lock') + ' Ton journal reste seulement sur ce téléphone. Rien n’est envoyé. ' + pl(n, 'jour') + ' noté' + (n > 1 ? 's' : '') + '.</p>' +
-      '<div class="row"><button type="button" class="btn secondary" id="j-export"' + (n ? '' : ' disabled') + '>' + icon('download') + ' Exporter mon journal</button>' +
-      '<button type="button" class="btn secondary" id="j-erase"' + (n ? '' : ' disabled') + '>' + icon('trash') + ' Effacer mon journal</button></div>' +
-      '<div id="j-erase-confirm" hidden class="stack"><p>Effacer tout ton journal ? C’est définitif. Ta routine n’est pas touchée.</p><div class="row"><button type="button" class="btn" id="j-erase-yes">Oui, effacer</button><button type="button" class="btn secondary" id="j-erase-no">Annuler</button></div></div>' +
+      '<p class="small muted row">' + icon('lock') + ' Ton journal et ton compteur anti-grattage restent seulement sur ce téléphone. Rien n’est envoyé. ' + pl(n, 'jour') + ' noté' + (n > 1 ? 's' : '') + '.</p>' +
+      '<div class="row"><button type="button" class="btn secondary" id="j-export"' + (hasData ? '' : ' disabled') + '>' + icon('download') + ' Exporter mon journal</button>' +
+      '<button type="button" class="btn secondary" id="j-erase"' + (hasData ? '' : ' disabled') + '>' + icon('trash') + ' Effacer mon journal</button></div>' +
+      '<div id="j-erase-confirm" hidden class="stack"><p>Effacer tout ton journal et ton compteur anti-grattage ? C’est définitif. Ta routine n’est pas touchée.</p><div class="row"><button type="button" class="btn" id="j-erase-yes">Oui, effacer</button><button type="button" class="btn secondary" id="j-erase-no">Annuler</button></div></div>' +
     '</section>' +
     '<a class="card row prod-link" href="#/routine"><span class="ico tint-peach">' + icon('list') + '</span><span class="t"><strong>Ma routine du jour</strong><span class="d small muted">' + esc(routineStatus()) + '</span></span>' + icon('right') + '</a>' +
     disclaimerBox() + '</div>';
 }
 function refreshJournal(keepFocus) {
-  const n = journalCount();
+  const n = journalCount() > 0 || G.total() > 0;
   for (const id of ['#j-export', '#j-erase']) { const btn = $(id); if (btn) btn.disabled = !n; }
   const chart = $('#j-chart'); if (chart) chart.innerHTML = journalChartHtml();
   const help = $('#j-help'); if (help) help.innerHTML = journalHelpHtml();
@@ -408,8 +425,8 @@ function refreshJournal(keepFocus) {
 function exportJournal() {
   const j = journal();
   const days = Object.keys(j).filter((d) => jLogged(j[d])).sort();
-  if (!days.length) return;
-  const data = { appli: 'Peau & Eczéma · soins doux', journal: Object.fromEntries(days.map((d) => [d, j[d]])) };
+  if (!days.length && !G.total()) return;
+  const data = { appli: 'Peau & Eczéma · soins doux', journal: Object.fromEntries(days.map((d) => [d, j[d]])), antiGrattage: G.exportData() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -459,6 +476,10 @@ function usedBy(id) {
   if (OAT.src.includes(id)) out.push('Bain d’avoine');
   if (PATCH.src.includes(id)) out.push('Soulager : ' + PATCH.title);
   if (CONSULT.src.includes(id)) out.push(CONSULT.title);
+  if (ANTI.src.includes(id) || ANTI.steps.some((x) => x.src.includes(id))) out.push('Ça pique ?');
+  if (FLARE.steps.some((x) => x.src.includes(id))) out.push('Plan de poussée');
+  if (Object.values(WORD_SRC).some((x) => x.src.includes(id))) out.push('Comprendre : mots à connaître');
+  UNDERSTAND.forEach((sec) => sec.blocks.forEach((bl) => (bl.items || []).forEach((it) => { if (Array.isArray(it) && Array.isArray(it[2]) && it[2].includes(id)) out.push('Comprendre : ' + sec.title); })));
   QUIZ.forEach((q, i) => { if ((q.src || []).includes(id)) out.push('Quiz : question ' + (i + 1)); });
   return [...new Set(out)];
 }
@@ -471,12 +492,12 @@ function viewAbout() {
   return '<div class="view" data-view="about"><a class="back" href="#/">' + icon('left') + ' Accueil</a>' +
     '<div class="page-head"><h1>À propos</h1><p>Peau & Eczéma · soins doux, version ' + VERSION + '</p></div>' +
     disclaimerBox() +
-    '<section class="card stack"><h2>Confidentialité</h2><p>Aucun compte, aucun témoin de suivi, aucune publicité. Ta routine, ton journal et tes scores restent dans ce navigateur, sur cet appareil.</p></section>' +
+    '<section class="card stack"><h2>Confidentialité</h2><p>Aucun compte, aucun témoin de suivi, aucune publicité. Ta routine, ton journal, ton compteur anti-grattage et tes scores restent dans ce navigateur, sur cet appareil.</p></section>' +
     '<section class="card stack"><h2>Installer l’appli</h2><p>Sur Android (Chrome) : menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Sur iPhone (Safari) : bouton Partager puis « Sur l’écran d’accueil ». Après la première visite, l’appli fonctionne hors ligne.</p></section>' +
     otherAppCard() +
     '<section class="card stack"><h2>Mes données</h2><button type="button" class="btn secondary" id="reset-data">' + icon('trash') + ' Effacer toutes mes données</button>' +
-    '<div id="reset-confirm" hidden class="stack"><p>Effacer ta routine, ton journal et tes scores ? C’est définitif.</p><div class="row"><button type="button" class="btn" id="reset-yes">Oui, effacer</button><button type="button" class="btn secondary" id="reset-no">Annuler</button></div></div></section>' +
-    '<p class="small muted"><a href="#/sources">Voir les sources</a></p></div>';
+    '<div id="reset-confirm" hidden class="stack"><p>Effacer ta routine, ton journal, ton compteur anti-grattage et tes scores ? C’est définitif.</p><div class="row"><button type="button" class="btn" id="reset-yes">Oui, effacer</button><button type="button" class="btn secondary" id="reset-no">Annuler</button></div></div></section>' +
+    '<p class="small muted"><a class="action-link" href="#/sources">Voir les sources</a></p></div>';
 }
 function viewConsult() {
   return '<div class="view" data-view="consult"><a class="back" href="#/">' + icon('left') + ' Accueil</a>' + consultHtml(true) + disclaimerBox() + '</div>';
@@ -486,18 +507,20 @@ function viewConsult() {
 const TABS = [
   ['#/', 'home', 'Accueil', 'Accueil', ['home', 'about', 'sources', 'consult']],
   ['#/comprendre', 'book', 'Comprendre', 'Comprendre', ['understand']],
-  ['#/soulager', 'leaf', 'Soulager', 'Soulager', ['soothe', 'oat']],
+  ['#/soulager', 'leaf', 'Soulager', 'Soulager', ['soothe', 'oat', 'antigrattage', 'poussee']],
   ['#/suivi', 'notebook', 'Suivi', 'Mon suivi', ['journal', 'routine']],
   ['#/quiz', 'quiz', 'Quiz', 'Quiz', ['quiz']],
 ];
 function parseHash() { const h = location.hash.replace(/^#\/?/, ''); const [a, b] = h.split('/'); return { a: a || '', b: b || '' }; }
 let lastView = '';
+let previousRoute = '';
 let renderedDay = '';
 function render() {
   renderedDay = today();
   stopBreath();
   store = load();
   const { a, b } = parseHash();
+  G.beforeRender(a, b, previousRoute);
   let html = '';
   let view = 'home';
   let title = 'Peau & Eczéma';
@@ -509,12 +532,15 @@ function render() {
   else if (a === 'quiz') { html = viewQuiz(); view = 'quiz'; title = 'Quiz'; }
   else if (a === 'sources') { html = viewSources(); view = 'sources'; title = 'Sources'; }
   else if (a === 'apropos') { html = viewAbout(); view = 'about'; title = 'À propos'; }
+  else if (a === 'antigrattage') { html = G.viewAnti(); view = 'antigrattage'; title = 'Ça pique ?'; }
+  else if (a === 'poussee') { html = G.viewFlare(); view = 'poussee'; title = 'Plan de poussée'; }
   else if (a === 'consulter') { html = viewConsult(); view = 'consult'; title = 'Quand consulter'; }
   else { html = viewHome(); }
   const swap = () => { main.innerHTML = html; };
   if (lastView && lastView !== view + b && document.startViewTransition && !reduceMotion()) { const vt = document.startViewTransition(swap); vt.ready.catch(() => {}); vt.finished.catch(() => {}); }
   else swap();
   lastView = view + b;
+  previousRoute = a + '/' + b;
   document.title = view === 'home' ? 'Peau & Eczéma · soins doux' : title + ' · Peau & Eczéma';
   $('#tabs').innerHTML = TABS.map(([href, ic, label, name, group]) => '<a class="tab" href="' + href + '" aria-label="' + esc(name) + '"' + (group.includes(view) ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span>' + label + '</span></a>').join('');
   fitTabs();
@@ -550,7 +576,14 @@ new MutationObserver(fitTabs).observe(document.head, { childList: true, subtree:
 main.addEventListener('click', (e) => {
   const t = e.target.closest('button, a');
   if (!t) return;
-  if (t.dataset.word) { const [w, d] = WORDS[t.dataset.word]; buzz(); openSheet(w, '<p>' + esc(d) + '</p>', t); return; }
+  if (G.click(t)) return;
+  if (t.dataset.word) {
+    const [w, d] = WORDS[t.dataset.word];
+    const info = WORD_SRC[t.dataset.word];
+    buzz();
+    openSheet(w, '<p>' + esc(d) + '</p>' + (info ? srcLine(info.src) + '<a class="btn secondary" data-close-sheet href="' + info.href + '">' + esc(info.section) + ' ' + icon('right') + '</a>' : ''), t);
+    return;
+  }
   if (t.dataset.oatMin) { oatSetTimer(Number(t.dataset.oatMin)); buzz(); refreshOatTimer('[data-oat-min="' + t.dataset.oatMin + '"]'); return; }
   if (t.id === 'oat-toggle') {
     if (oatTimer.running) { oatTimer.remaining = Math.max(0, oatTimer.end - Date.now()); oatTimer.running = false; }
@@ -588,7 +621,7 @@ main.addEventListener('click', (e) => {
   if (t.id === 'j-export') { exportJournal(); return; }
   if (t.id === 'j-erase') { $('#j-erase-confirm').hidden = false; $('#j-erase-yes').focus(); return; }
   if (t.id === 'j-erase-no') { $('#j-erase-confirm').hidden = true; $('#j-erase').focus(); return; }
-  if (t.id === 'j-erase-yes') { store.journal = {}; save(); buzz(); main.innerHTML = viewJournal(); announce('Journal effacé.'); return; }
+  if (t.id === 'j-erase-yes') { store.journal = {}; G.erase(); save(); buzz(); main.innerHTML = viewJournal(); announce('Journal et compteur anti-grattage effacés.'); return; }
   if (t.id === 'q-start' || t.id === 'q-restart') { quiz = { i: 0, score: 0, picked: null }; buzz(); main.innerHTML = viewQuiz(); $('#q-title')?.focus({ preventScroll: true }); return; }
   if (t.dataset.answer && quiz && quiz.picked === null) {
     quiz.picked = Number(t.dataset.answer);
@@ -635,6 +668,12 @@ main.addEventListener('change', (e) => {
 // Changement de jour avec l’appli ouverte : on affiche le nouveau jour sans recharger.
 function checkDay() {
   if (!renderedDay || renderedDay === today()) return false;
+  // Les parcours guidés gardent leur étape et leur minuteur ; seuls les compteurs changent.
+  if (['antigrattage', 'poussee'].includes(parseHash().a)) {
+    renderedDay = today();
+    G.refreshCounters();
+    return false;
+  }
   const y = window.scrollY;
   const opened = [...main.querySelectorAll('details')].map((d) => [d.id, d.open]);
   closeSheet();
@@ -656,6 +695,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { if
 window.addEventListener('focus', () => checkDay());
 window.addEventListener('pageshow', () => checkDay());
 setInterval(() => { if (!document.hidden) checkDay(); }, 30000);
+setInterval(() => { if (!document.hidden) G.refreshCounters(); }, 1000);
 document.addEventListener('click', (e) => {
   if (e.target.closest?.('.skip')) return;
   const box = dailyBox(e.target);

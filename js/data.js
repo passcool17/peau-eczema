@@ -1,5 +1,5 @@
 // Contenu de « Peau & Eczéma · soins doux ». Chaque bloc renvoie à ses sources (ids de SOURCES).
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const OTHER_APP = 'https://passcool17.github.io/peau-ph-ado/';
 
 const pm = (id) => 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=' + id + '&rettype=abstract&retmode=text';
@@ -39,6 +39,12 @@ export const SOURCES = [
   { id: 'bicarb', title: 'Sodium Bicarbonate (CID 516892)', org: 'PubChem, National Library of Medicine (États-Unis)', year: 's. d.', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/516892' },
   { id: 'photo', title: 'Phytophotodermatitis', org: 'DermNet', year: '2023', url: 'https://dermnetnz.org/topics/phytophotodermatitis' },
   { id: 'fragrance', title: 'Fragrance allergy', org: 'DermNet', year: '2023', url: 'https://dermnetnz.org/topics/fragrance-allergy' },
+  { id: 'nea-itch', title: 'Ways to Relieve Itch from Eczema', org: NEA, year: 's. d.', url: 'https://nationaleczema.org/eczema-management/itchy-skin/' },
+  { id: 'nea-hands', title: '5 Kid-Approved Tips to Avoid Scratching Eczema in Class', org: NEA, year: '2022', url: 'https://nationaleczema.org/blog/kids-scratching-school/' },
+  { id: 'uk-itch', title: 'Itching and scratching: How to control eczema-related itching', org: 'Eczema UK (Royaume-Uni)', year: '2025', url: 'https://www.eczema.org.uk/assets/booklets/eczema_itch%26scrach-january2025-(1).pdf', note: 'PDF' },
+  { id: 'nhs-breath', title: 'Breathing exercises for stress', org: 'NHS (Royaume-Uni)', year: '2026', url: 'https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/' },
+  { id: 'derm-herp', title: 'Eczema herpeticum', org: 'DermNet', year: '2026', url: 'https://dermnetnz.org/topics/eczema-herpeticum' },
+  { id: 'qc-811', title: 'Info-Santé 811', org: 'Gouvernement du Québec (Québec.ca)', year: 's. d.', url: 'https://www.quebec.ca/sante/trouver-une-ressource/info-sante-811' },
 ];
 
 // ---------- Comprendre ----------
@@ -65,7 +71,7 @@ export const UNDERSTAND = [
     { type: 'list', items: [
       ['Savons et parfums', 'Les savons en barre peuvent assécher et irriter. Les parfums, y compris les parfums naturels et les huiles essentielles, font partie des déclencheurs courants.'],
       ['Eau chaude', 'L’eau très chaude (ou très froide) est à éviter. Choisis une eau tiède.'],
-      ['Air sec et hiver', 'L’air sec, le froid et le chauffage assèchent la peau. Au Québec, l’hiver peut donc être plus difficile pour l’eczéma.'],
+      ['Air sec et hiver', 'L’air sec, le froid et le chauffage assèchent la peau. En hiver, beaucoup de personnes ont plus de démangeaisons et de poussées.', ['aad-winter', 'nea-winter']],
       ['Laine et tissus synthétiques', 'La laine et les fibres synthétiques comme le polyester ou l’acrylique peuvent irriter. Le coton est plus doux.'],
       ['Transpiration et chaleur', 'La sueur et le fait d’avoir trop chaud sont des déclencheurs courants.'],
       ['Stress', 'Le stress devient souvent un déclencheur vers la préadolescence et l’adolescence.'],
@@ -87,6 +93,15 @@ export const WORDS = {
   onguent: ['Onguent', 'Un hydratant très épais et gras, qui retient mieux l’eau dans la peau qu’une crème ou une lotion.'],
   colloidal: ['Avoine colloïdale', 'De l’avoine moulue très finement, utilisée dans le bain pour calmer la peau sèche et qui démange.'],
   'sans-parfum': ['Sans parfum', '« Sans parfum » veut dire qu’il n’y a aucun parfum. « Non parfumé » peut vouloir dire qu’un parfum a été masqué.'],
+};
+export const WORD_SRC = {
+  barriere: { src: ['esc-treat', 'cda'], href: '#/comprendre/barriere', section: 'Une barrière de peau abîmée' },
+  poussee: { src: ['nea-ecz', 'esc-about'], href: '#/comprendre/poussees', section: 'Les poussées' },
+  declencheur: { src: ['aad-adtx', 'esc-about'], href: '#/comprendre/declencheurs', section: 'Les déclencheurs courants' },
+  emollient: { src: ['nhs'], href: '#/soulager/trempe', section: 'Hydrater : « trempe et scelle »' },
+  onguent: { src: ['aad-winter', 'aad-home'], href: '#/soulager/trempe', section: 'Hydrater : « trempe et scelle »' },
+  colloidal: { src: ['aad-home', 'oat-jdd'], href: '#/avoine', section: 'Bain d’avoine' },
+  'sans-parfum': { src: ['aad-prod'], href: '#/soulager/eviter', section: 'Naturel ne veut pas dire doux' },
 };
 
 // ---------- Soulager ----------
@@ -152,8 +167,8 @@ export const SOOTHE = [
   { id: 'stress', icon: 'wind', title: 'Le stress et la respiration', blocks: [
     { type: 'p', text: 'Le stress peut déclencher des poussées et rendre la peau plus sensible aux démangeaisons. Apprendre à gérer son stress peut aider à avoir moins de poussées.' },
     { type: 'p', text: 'Essaie des activités qui te détendent : marcher, méditer, cuisiner, faire de l’exercice. Parler à quelqu’un en qui tu as confiance aide aussi.' },
-    { type: 'breath', text: 'Petit exercice : inspire lentement par le nez en comptant jusqu’à 4, puis expire doucement par la bouche en comptant jusqu’à 6. Recommence 5 fois.' },
-  ], src: ['aad-stress', 'aad-home', 'esc-cope', 'cda'] },
+    { type: 'breath', text: 'Petit exercice pour te détendre : inspire doucement par le nez en comptant jusqu’à 5, puis expire doucement par la bouche en comptant jusqu’à 5, sans forcer. Ce guide t’accompagne pendant 5 respirations.' },
+  ], src: ['aad-stress', 'aad-home', 'esc-cope', 'cda', 'nhs-breath'] },
   { id: 'sommeil', icon: 'moon', title: 'Le sommeil', blocks: [
     { type: 'p', text: 'Les démangeaisons peuvent nuire au sommeil. Le soir : hydrate ta peau avant de dormir, garde tes ongles courts, et pense aux gants de coton si tu te grattes la nuit.' },
     { type: 'p', text: 'Évite trop de couvertures pour ne pas avoir chaud. Si l’eczéma t’empêche souvent de dormir, parles-en à un médecin.' },
@@ -195,10 +210,14 @@ export const PATCH = {
 export const CONSULT = {
   title: 'Quand consulter',
   doctor: ['Ton eczéma dure, s’étend ou revient souvent.', 'Les soins ne t’aident pas.', 'Tu perds du sommeil à cause des démangeaisons.', 'Tu as besoin d’aide pour trouver tes déclencheurs.'],
-  urgent: ['Ta peau a des cloques, des croûtes, suinte ou a des boutons remplis de pus.', 'Elle est douloureuse, enflée ou chaude.', 'Ton eczéma empire soudainement ou s’agrandit.', 'Tu as de la fièvre ou tu te sens malade.'],
+  urgent: ['Tu as des cloques douloureuses (ta peau te fait mal).', 'Tu vois des croûtes jaunes, ta peau suinte ou tu as des boutons remplis de pus.', 'Ta peau est enflée ou chaude.', 'Ton eczéma empire soudainement ou s’agrandit.', 'Tu as de la fièvre ou tu te sens malade.'],
   urgentNote: 'Ce sont peut-être des signes d’infection, ou d’un problème plus grave appelé eczéma herpétique. Consulte rapidement un médecin.',
   treatment: 'Un médecin peut prescrire des traitements, comme une crème à la cortisone. Les soins doux et naturels complètent ces traitements : ils ne les remplacent pas. Suis le plan de ton médecin.',
-  src: ['nhs', 'aad-derms', 'esc-treat', 'cda'],
+  help: 'Parles-en à un adulte de confiance.',
+  helpMore: 'Montre-lui ta peau : un parent, un proche, un enseignant ou un autre adulte en qui tu as confiance.',
+  info: 'Au Québec, si tu ne sais pas quoi faire, tu peux appeler Info-Santé 811, option 1. Des infirmières et infirmiers répondent jour et nuit.',
+  emergency: 'Si tu as un problème grave ou urgent, appelle le 911 ou va à l’urgence.',
+  src: ['nhs', 'aad-derms', 'esc-treat', 'cda', 'derm-herp', 'aad-weep', 'qc-811'],
 };
 
 // ---------- Routine ----------
@@ -227,7 +246,9 @@ export const J_METRICS = [
   ['s', 'Sécheresse', 'sky'],
   ['z', 'Sommeil dérangé', 'lilac'],
 ];
-export const J_LEVELS = ['Aucun', 'Un peu', 'Moyen', 'Beaucoup'];
+export const J_LEVELS = ['Aucune', 'Un peu', 'Moyen', 'Beaucoup'];
+// Accord selon le genre de chaque ligne du journal.
+export const J_NONE = { d: 'Aucune', r: 'Aucune', s: 'Aucune' };
 export const J_SLEEP = ['Bien dormi', 'Un peu dérangé', 'Moyennement', 'Très dérangé'];
 export const J_TRIGGERS = [
   ['savon', 'Savon ou parfum'], ['chaud', 'Eau chaude'], ['sec', 'Air sec ou froid'], ['laine', 'Laine ou synthétique'],
@@ -254,3 +275,34 @@ export const QUIZ = [
   { q: 'Ta peau suinte, a des croûtes jaunes et tu as de la fièvre. Que fais-tu ?', a: ['J’attends que ça passe', 'Je mets plus d’huile essentielle', 'Je consulte rapidement un médecin'], c: 2, why: 'Ces signes peuvent indiquer une infection ou un eczéma herpétique : il faut consulter rapidement.', src: ['nhs'] },
   { q: 'Les soins naturels remplacent-ils le traitement prescrit par un médecin ?', a: ['Oui', 'Non, ils le complètent', 'Seulement l’été'], c: 1, why: 'Les soins doux complètent le traitement du médecin, sans le remplacer.', src: ['aad-derms'] },
 ];
+
+// ---------- Anti-grattage ----------
+export const ANTI = {
+  title: 'Ça pique ?',
+  intro: 'Quand ça démange, tu peux remplacer le grattage par un autre geste, plus doux. Choisis ceux qui te conviennent : tu peux passer une étape quand tu veux.',
+  src: ['aad-home', 'nea-itch', 'uk-itch'],
+  gentle: 'Si tu t’es grattée, c’est correct. L’eczéma démange vraiment : sois douce avec toi-même.',
+  steps: [
+    { id: 'poing', icon: 'hand', tint: 'mint', title: 'Serre doucement les poings', secs: 30, text: 'Ferme tes deux mains pendant 30 secondes, sans te faire mal, puis relâche. Avec les poings fermés, tu ne peux pas te gratter.', src: ['uk-itch', 'nea-itch'] },
+    { id: 'tapoter', icon: 'hand', tint: 'rose', title: 'Tapote ou pince doucement autour', secs: 15, text: 'Tapote doucement la peau juste à côté de la zone qui pique. Tu peux aussi pincer très doucement la peau saine autour, sans gratter.', src: ['aad-home', 'nea-itch'] },
+    { id: 'froid', icon: 'snow', tint: 'sky', title: 'Applique du froid', secs: 15, text: 'Mouille une débarbouillette propre avec de l’eau fraîche, tords-la et pose cette compresse sur la peau qui démange.', src: ['aad-home', 'nea-itch'] },
+    { id: 'hydrater', icon: 'droplets', tint: 'mint', title: 'Hydrate ta peau', secs: 15, text: 'Applique doucement ton hydratant habituel, sans parfum.', src: ['aad-home', 'nea-itch'] },
+    { id: 'mains', icon: 'sparkles', tint: 'sand', title: 'Occupe tes mains', secs: 15, text: 'Dessine, gribouille ou serre une balle molle. Tes mains sont occupées autrement.', src: ['nea-hands', 'aad-home'] },
+    { id: 'respirer', icon: 'wind', tint: 'lilac', title: 'Respire doucement', secs: 20, text: 'Respire doucement, sans forcer. Inspire lentement par le nez, puis expire lentement par la bouche.', src: ['nhs-breath', 'esc-cope'] },
+  ],
+};
+
+// ---------- Plan de poussée ----------
+export const FLARE = {
+  title: 'J’ai une poussée',
+  intro: 'Une poussée, c’est une période où l’eczéma s’aggrave. Parfois, elle arrive sans raison visible. Ce n’est pas ta faute.',
+  steps: [
+    { id: 'calme', icon: 'wind', tint: 'lilac', title: 'Reste calme', text: ['Prends un moment pour respirer doucement. Le stress peut rendre les démangeaisons plus fortes.'], src: ['aad-stress', 'nhs-breath'] },
+    { id: 'compresse', icon: 'snow', tint: 'sky', title: 'Pose une compresse fraîche', text: ['Trempe une débarbouillette propre dans de l’eau fraîche et pose-la, encore humide, sur la peau qui démange.'], src: ['aad-home', 'nea-itch'] },
+    { id: 'hydrater', icon: 'droplets', tint: 'mint', title: 'Hydrate ta peau', text: ['Mets ton traitement prescrit, si un médecin t’en a donné un, puis ton hydratant sans parfum.', 'Trempe et scelle : après un bain ou une douche courte à l’eau tiède, tamponne ta peau et hydrate dans les 3 minutes.'], links: [['#/soulager/trempe', 'Voir « trempe et scelle »']], src: ['nea-itch', 'aad-home', 'aad-adtx'] },
+    { id: 'grattage', icon: 'hand', tint: 'rose', title: 'Essaie de ne pas gratter', text: ['Le grattage abîme la peau, qui démange ensuite encore plus. Tu peux faire un autre geste à la place.'], links: [['#/antigrattage/poussee', 'Ça pique ? Voir les gestes doux', 'fl-itch']], src: ['nhs', 'nea-itch'] },
+    { id: 'vetements', icon: 'shirt', tint: 'sand', title: 'Mets des vêtements doux', text: ['Choisis des vêtements amples en coton. Évite la laine directement sur la peau et évite d’avoir trop chaud.'], src: ['cda', 'aad-winter', 'nhs'] },
+    { id: 'journal', icon: 'notebook', tint: 'sky', title: 'Note cette poussée dans ton journal', text: ['Note comment va ta peau et ce qui semble avoir déclenché la poussée. Tu pourras revenir ici ensuite.'], links: [['#/suivi', 'Ouvrir mon journal', 'fl-journal']], src: ['esc-about', 'aad-adtx'] },
+    { id: 'consulter', icon: 'stetho', tint: 'peach', title: 'Vérifie les signes urgents', text: [], urgent: true, src: ['nhs', 'derm-herp', 'aad-weep', 'qc-811'] },
+  ],
+};
