@@ -1,5 +1,5 @@
 // Contenu de « Peau & Eczéma · soins doux ». Chaque bloc renvoie à ses sources (ids de SOURCES).
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
 export const OTHER_APP = 'https://passcool17.github.io/peau-ph-ado/';
 
 const pm = (id) => 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=' + id + '&rettype=abstract&retmode=text';
@@ -81,7 +81,7 @@ export const UNDERSTAND = [
   ], src: ['esc-treat', 'aad-moist', 'nhs', 'cda'] },
   { id: 'cycle', icon: 'rotate', title: 'Le cycle démangeaison-grattage', blocks: [
     { type: 'steps', items: ['Quelque chose irrite la peau.', 'La peau pique : ça démange.', 'On se gratte, parfois sans s’en rendre compte.', 'Le grattage abîme la peau, qui devient plus rouge et plus enflammée.', 'Ça démange encore plus… et le cycle recommence.'] },
-    { type: 'p', text: 'Se gratter peut aggraver l’eczéma. Si ça pique, essaie plutôt de frotter doucement la zone avec ton doigt, ou pose une compresse fraîche.' },
+    { type: 'p', text: 'Se gratter peut aggraver l’eczéma. Si ça pique, essaie plutôt de tapoter doucement la peau juste à côté, sans frotter, ou pose une compresse fraîche.' },
     { type: 'p', text: 'Dire à quelqu’un « arrête de te gratter » marche rarement : l’eczéma démange vraiment beaucoup. Une distraction (une activité, un jeu) aide souvent mieux.' },
     { type: 'p', text: 'Pour les ados : tu peux tapoter doucement la peau juste à côté de la zone qui pique. Ça semble bizarre, mais ça peut calmer la démangeaison.' },
   ], src: ['esc-about', 'nhs', 'aad-home'] },

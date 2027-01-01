@@ -2,7 +2,7 @@
 import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
 import fs from 'fs';
 const base = process.argv[2] || 'http://127.0.0.1:8831/';
-const out = '/workspace/qa/peau-eczema/2027-01-01-v120/e2e/';
+const out = '/workspace/qa/peau-eczema/2027-01-01-v121/e2e/';
 fs.mkdirSync(out, { recursive: true });
 const tag = /127\.0\.0\.1|localhost/.test(base) ? 'local' : 'live';
 let fail = 0, n = 0;
@@ -139,7 +139,7 @@ await p.setViewportSize({ width: 412, height: 915 });
 // service worker + hors ligne
 await go('#/');
 const swState = await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; return { scope: r.scope, keys: await caches.keys() }; });
-ok(swState.keys.includes('peau-eczema-1.2.0'), 'SW : cache ' + swState.keys.join(','));
+ok(swState.keys.includes('peau-eczema-1.2.1'), 'SW : cache ' + swState.keys.join(','));
 await p.waitForTimeout(800);
 await ctx.setOffline(true);
 await p.goto(base + '#/soulager', { waitUntil: 'load' }).catch(() => {});

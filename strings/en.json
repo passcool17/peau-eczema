@@ -240,5 +240,8 @@
       "bleachShort": "Doctor’s advice only"
     },
     "emergencyExample": "Call 911 if you have trouble breathing or if your face or lips swell."
+  },
+  "v1_2_1": {
+    "itch": "If it itches, gently pat the skin next to it, without rubbing, or apply a cool compress."
   }
 }

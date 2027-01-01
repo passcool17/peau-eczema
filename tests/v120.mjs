@@ -276,12 +276,12 @@ await section('Accessibilité', async () => {
 
 await section('Version et hors ligne', async () => {
   await go('#/apropos');
-  ok((await text()).includes('version 1.2.0'), 'À propos : version 1.2.0');
+  ok((await text()).includes('version 1.2.1'), 'À propos : version 1.2.1');
   await go('#/science');
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.reload({ waitUntil: 'networkidle' });
   const keys = await p.evaluate(() => caches.keys());
-  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.0', 'cache du service worker : ' + keys.join(','));
+  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.1', 'cache du service worker : ' + keys.join(','));
   await shot('science-accueil');
   await p.locator('.sci-nav').scrollIntoViewIfNeeded().then(() => p.evaluate(() => { const e = document.querySelector('.sci-nav'); if (e) window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 84); }));
   await p.locator('[data-remedy="tournesol"]').evaluate((e) => { document.querySelectorAll('[data-remedy]').forEach((d) => d.open = d === e); });

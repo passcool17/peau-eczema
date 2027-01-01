@@ -492,7 +492,7 @@ function usedBy(id) {
   return [...new Set(out)];
 }
 function viewSources() {
-  return '<div class="view" data-view="sources"><a class="back" href="#/">' + icon('left') + ' Accueil</a>' +
+  return '<div class="view" data-view="sources">' + navBackHtml(['#/', 'Accueil']) +
     '<div class="page-head"><h1>Sources</h1><p>Les informations de cette appli viennent de ces sources. Les liens ouvrent le site d’origine.</p></div>' +
     '<ol class="src-list">' + SOURCES.map((s, i) => { const u = usedBy(s.id); return '<li class="src-item" id="src-' + s.id + '"><span class="src-num">' + (i + 1) + '</span><div><a href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + ' ' + icon('external') + '</a><p class="small muted">' + esc(s.org) + ' · ' + esc(s.year) + (s.note ? ' · ' + esc(s.note) : '') + '</p>' + (u.length ? '<p class="small used">Utilisée dans : ' + esc(u.join(' ; ')) + '</p>' : '') + '</div></li>'; }).join('') + '</ol></div>';
 }
@@ -523,7 +523,115 @@ function parseHash() { const h = location.hash.replace(/^#\/?/, ''); const [a, b
 let lastView = '';
 let previousRoute = '';
 let renderedDay = '';
+// ---------- pile de navigation : chaque entrée de l’historique garde son parcours ----------
+let nav = { stack: [], depth: 0 };
+let navReady = false;
+let navMode = 'initial';
+let navRestore = null;
+const NAV_STORE = 'eczema.navigation';
+let navViews = {};
+try { navViews = JSON.parse(sessionStorage.getItem(NAV_STORE) || '{}') || {}; } catch { navViews = {}; }
+const normalizeRoute = (h = location.hash) => (!h || h === '#' || h === '#/' || h === '#main') ? '#/' : h;
+const routeType = (h) => normalizeRoute(h).replace(/^#\/?/, '').split('/')[0];
+const navCurrent = () => nav.stack[nav.stack.length - 1];
+
+function writeNav() {
+  try {
+    const state = history.state && typeof history.state === 'object' ? history.state : {};
+    history.replaceState({ ...state, eczemaNav: nav }, '');
+  } catch {}
+}
+function persistNav() {
+  try {
+    const keys = Object.keys(navViews);
+    if (keys.length > 80) keys.slice(0, keys.length - 80).forEach((k) => { delete navViews[k]; });
+    sessionStorage.setItem(NAV_STORE, JSON.stringify(navViews));
+  } catch {}
+}
+function rememberNav(persist = false) {
+  const cur = navCurrent();
+  const shown = main.firstElementChild;
+  if (!cur || !shown || shown.dataset.navEntry !== cur.id || normalizeRoute() !== cur.route) return;
+  navViews[cur.id] = {
+    y: window.scrollY,
+    open: [...main.querySelectorAll('details[id]')].filter((d) => d.open).map((d) => d.id),
+    science: routeType(cur.route) === 'science' ? S.snapshot() : undefined,
+  };
+  if (persist) persistNav();
+}
+function syncNav() {
+  const route = normalizeRoute();
+  const saved = history.state?.eczemaNav;
+  const prev = navCurrent();
+  if (saved && Array.isArray(saved.stack) && saved.stack[saved.stack.length - 1]?.route === route) {
+    if (!navReady) navMode = 'initial';
+    else if (saved.stack[saved.stack.length - 1].id === prev?.id) navMode = 'same';
+    else navMode = saved.depth < nav.depth ? 'back' : 'forward';
+    nav = saved;
+  } else {
+    const entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), route };
+    if (!navReady) { nav = { stack: [entry], depth: 0 }; navMode = 'initial'; }
+    else { nav = { stack: [...nav.stack, entry].slice(-50), depth: nav.depth + 1 }; navMode = 'new'; }
+    writeNav();
+  }
+  navReady = true;
+  return prev;
+}
+
+const NAV_LABELS = {
+  '': 'Accueil', comprendre: 'Comprendre', soulager: 'Soulager', avoine: 'Bain d’avoine',
+  suivi: 'Mon suivi', routine: 'Ma routine du jour', quiz: 'Quiz', sources: 'Sources',
+  apropos: 'À propos', antigrattage: 'Ça pique ?', poussee: 'Plan de poussée',
+  science: 'Traitements naturels', consulter: 'Quand consulter',
+};
+function navOrigin(fallback) {
+  const type = routeType(navCurrent()?.route || location.hash);
+  for (let i = nav.stack.length - 2; i >= 0; i--) {
+    const route = nav.stack[i].route;
+    if (routeType(route) === type) continue;
+    return { route, label: NAV_LABELS[routeType(route)] || 'Accueil', delta: i - (nav.stack.length - 1) };
+  }
+  return { route: fallback[0], label: fallback[1], delta: 0 };
+}
+const navBackHtml = (fallback) => {
+  const o = navOrigin(fallback);
+  return '<a class="back" data-nav-back="' + o.delta + '" href="' + esc(o.route) + '">' + icon('left') + ' ' + esc(o.label) + '</a>';
+};
+
+// Les vues redessinées sur place (quiz, guides) gardent l’identifiant de leur entrée.
+new MutationObserver(() => {
+  const shown = main.firstElementChild;
+  const cur = navCurrent();
+  if (shown && cur && !shown.dataset.navEntry && normalizeRoute() === cur.route) shown.dataset.navEntry = cur.id;
+}).observe(main, { childList: true });
+window.addEventListener('scroll', () => rememberNav(false), { passive: true });
+document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('a[href^="#"]');
+  if (link) rememberNav(true);
+}, true);
+window.addEventListener('pagehide', () => { rememberNav(true); persistNav(); });
+document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('a.back[data-nav-back]');
+  if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const delta = Number(link.dataset.navBack);
+  if (delta < 0) {
+    e.preventDefault();
+    rememberNav(true);
+    history.go(delta);
+  }
+});
+
 function render() {
+  const navPrevious = syncNav();
+  const navEntry = navCurrent();
+  const savedNavView = navViews[navEntry.id];
+  navRestore = null;
+  if (navMode !== 'same') persistNav();
+  const { a: page } = parseHash();
+  if (page === 'science' && savedNavView?.science && navMode !== 'new') S.restore(savedNavView.science);
+  if (savedNavView && ((navMode === 'back' && (routeType(navPrevious?.route || '') === 'sources' || page === 'science')) || (navMode === 'initial' && page === 'science'))) {
+    navRestore = savedNavView;
+  }
   renderedDay = today();
   stopBreath();
   store = load();
@@ -542,10 +650,22 @@ function render() {
   else if (a === 'apropos') { html = viewAbout(); view = 'about'; title = 'À propos'; }
   else if (a === 'antigrattage') { html = G.viewAnti(); view = 'antigrattage'; title = 'Ça pique ?'; }
   else if (a === 'poussee') { html = G.viewFlare(); view = 'poussee'; title = 'Plan de poussée'; }
-  else if (a === 'science') { html = S.view(b, previousRoute); view = 'science'; title = SCIENCE.ui.title; }
+  else if (a === 'science') { html = S.view(b, navBackHtml(['#/soulager', 'Soulager']), navMode); view = 'science'; title = SCIENCE.ui.title; }
   else if (a === 'consulter') { html = viewConsult(); view = 'consult'; title = 'Quand consulter'; }
   else { html = viewHome(); }
-  const swap = () => { main.innerHTML = html; };
+  const restore = navRestore;
+  const restoreView = () => {
+    if (!restore || !navCurrent() || navCurrent().id !== navEntry.id) return;
+    const shown = main.querySelector('.view');
+    if (!shown || shown.dataset.navEntry !== navEntry.id) return;
+    main.querySelectorAll('details[id]').forEach((d) => { d.open = restore.open.includes(d.id); });
+    window.scrollTo(0, restore.y);
+  };
+  const swap = () => {
+    main.innerHTML = html;
+    if (main.firstElementChild) main.firstElementChild.dataset.navEntry = navEntry.id;
+    if (restore) restoreView();
+  };
   if (lastView && lastView !== view + b && document.startViewTransition && !reduceMotion()) { const vt = document.startViewTransition(swap); vt.ready.catch(() => {}); vt.finished.catch(() => {}); }
   else swap();
   lastView = view + b;
@@ -553,7 +673,8 @@ function render() {
   document.title = view === 'home' ? 'Peau & Eczéma · soins doux' : title + ' · Peau & Eczéma';
   $('#tabs').innerHTML = TABS.map(([href, ic, label, name, group]) => '<a class="tab" href="' + href + '" aria-label="' + esc(name) + '"' + (group.includes(view) ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span>' + label + '</span></a>').join('');
   fitTabs();
-  if ((view === 'understand' || view === 'soothe') && b) requestAnimationFrame(() => $('#sec-' + b)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  if (restore) requestAnimationFrame(() => restoreView());
+  else if ((view === 'understand' || view === 'soothe') && b) requestAnimationFrame(() => $('#sec-' + b)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
   else if (view === 'sources' && b) requestAnimationFrame(() => $('#src-' + b)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
   else window.scrollTo(0, 0);
 }

@@ -3,7 +3,6 @@ import { SCIENCE } from './data.js';
 export function createScience({ $, main, icon, esc, srcLine, buzz, announce, heroArt, disclaimerBox }) {
   const U = SCIENCE.ui;
   let group = SCIENCE.groups[0].id;
-  let back = ['#/soulager', 'Soulager'];
   const opened = new Set([SCIENCE.items[0].id]);
   let game = { i: 0, picked: null };
 
@@ -50,14 +49,19 @@ export function createScience({ $, main, icon, esc, srcLine, buzz, announce, her
     return '<h2 id="sci-game-heading">' + esc(U.gameTitle) + '</h2><p class="small muted">' + esc(U.gameIntro) + '</p>' + body;
   }
 
-  function view(b, previousRoute) {
-    const prev = (previousRoute || '').split('/')[0];
-    if (prev !== 'science' && prev !== 'sources') {
-      back = prev === '' ? ['#/', 'Accueil'] : prev === 'comprendre' ? ['#/comprendre', 'Comprendre'] : ['#/soulager', 'Soulager'];
-      group = groupOf(b) ? b : 'preuves';
-    } else if (groupOf(b)) group = b;
+  let restored = false;
+  function snapshot() { return { group, opened: [...opened] }; }
+  function restore(s) {
+    if (groupOf(s.group)) group = s.group;
+    if (Array.isArray(s.opened)) { opened.clear(); s.opened.forEach((id) => opened.add(id)); }
+    restored = true;
+  }
+  function view(b, backHtml, mode) {
+    if (restored) restored = false;
+    else if (mode === 'new' || mode === 'initial') group = groupOf(b) ? b : 'preuves';
+    else if (groupOf(b)) group = b;
     return '<div class="view sci-view" data-view="science">' +
-      '<a class="back" href="' + back[0] + '">' + icon('left') + ' ' + esc(back[1]) + '</a>' +
+      backHtml +
       '<section class="sci-hero nat-hero" aria-labelledby="sci-title"><div class="nat-hero-top"><div class="stack"><h1 id="sci-title">' + esc(U.title) + '</h1></div>' +
       heroArt().replace('class="hero-art"', 'class="nat-art"') + '</div><p>' + esc(U.intro) + '</p></section>' +
       '<div class="sci-nav"><div class="sci-tabs" role="tablist" aria-label="' + esc(U.tabs) + '">' +
@@ -136,5 +140,5 @@ export function createScience({ $, main, icon, esc, srcLine, buzz, announce, her
     select(ids[i], true);
   });
 
-  return { entry, link, view, click };
+  return { entry, link, view, click, snapshot, restore };
 }

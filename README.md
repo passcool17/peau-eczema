@@ -6,7 +6,7 @@ Application web mobile (PWA) éducative en français, pour les ados : comprendre
 
 ## État
 
-Version **1.2.0** (1er janv. 2027). HTML, CSS et JavaScript simples, sans étape de build, sans dépendance externe ni CDN. Aucun compte, aucun suivi, aucune voix. Routine, journal, compteur anti-grattage et scores restent dans le navigateur (`localStorage`, clé `eczema.v1`).
+Version **1.2.1** (1er janv. 2027). HTML, CSS et JavaScript simples, sans étape de build, sans dépendance externe ni CDN. Aucun compte, aucun suivi, aucune voix. Routine, journal, compteur anti-grattage et scores restent dans le navigateur (`localStorage`, clé `eczema.v1`).
 
 ## Fonctions
 
@@ -22,8 +22,10 @@ Version **1.2.0** (1er janv. 2027). HTML, CSS et JavaScript simples, sans étape
 - **Quiz** : 16 questions avec explication et sources, record gardé. L’ancien record sur 13 questions reste affiché comme tel jusqu’à la fin d’un nouveau quiz, puis il reste indiqué comme ancien record.
 - **Quand consulter** : signes à montrer à un médecin et signes urgents (cloques douloureuses, croûtes jaunes, infection possible, eczéma herpétique) ; parler à un adulte de confiance, Info-Santé 811 au Québec, 911 en cas d’urgence, par exemple en cas de difficulté à respirer ou d’enflure du visage ou des lèvres. Les soins doux complètent le traitement d’un médecin, sans le remplacer.
 - **Sources** et **À propos** (confidentialité, installation, effacement des données).
-- PWA : manifeste, icônes 180, 192, 512 et maskable, service worker manuel versionné (cache `peau-eczema-1.2.0`), mise à jour dès le premier rechargement.
+- PWA : manifeste, icônes 180, 192, 512 et maskable, service worker manuel versionné (cache `peau-eczema-1.2.1`), mise à jour dès le premier rechargement.
 - Balises Open Graph et Twitter Card (`summary_large_image`) avec `og-card.png` 1200×630.
+
+Navigation : les boutons de retour de la page Traitements naturels et de la page Sources suivent l’historique de la navigation. Depuis Sources, le retour ramène à la page et à la fiche consultées.
 
 ## Sources
 
@@ -36,11 +38,12 @@ Version **1.2.0** (1er janv. 2027). HTML, CSS et JavaScript simples, sans étape
 - `node tests/midnight.mjs [URL]` : passage de minuit sans recharger.
 - `node tests/v110.mjs [URL]` : anti-grattage, compteur, minuit, export et effacement, plan de poussée, signes urgents, sources directes, texte à 200 % par carte, liens autonomes ≥ 44 px, accord du journal.
 - `node tests/v120.mjs [URL]` : nouvelle page sur la science, sources de chaque fiche, onglets, activité « Prouvé ? », exemple du 911, cohérence, quiz et anciens records, absence de Cochrane et de prénom, texte à 200 %, cibles, axe, hors ligne.
-- `node tests/update.mjs [dossier ancienne version]` : mise à jour depuis la 1.1.0 (par défaut) en un rechargement manuel, données conservées.
+- `node tests/v121.mjs [URL]` : aucun conseil de frotter, origine de la page Traitements naturels après un détour, retour depuis Sources vers la page consultée, version et cache.
+- `node tests/update.mjs [dossier ancienne version]` : mise à jour depuis la 1.2.0 (par défaut) en un rechargement manuel, données conservées.
 - `node tests/sources.mjs` : chaque source répond 200 sans redirection.
 
 ## Prochaines étapes
 
-- Test de la 1.2.0 par le Testeur QA.
+- Test de la 1.2.1 par le Testeur QA.
 - Questionnaire POEM : non inclus, en attente de la réponse de l’Université de Nottingham (Centre of Evidence Based Dermatology).
 - Essai sur un vrai S20 FE (installation, vibration).

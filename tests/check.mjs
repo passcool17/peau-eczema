@@ -1,3 +1,4 @@
+import { rubbingProblems } from './rubbing.mjs';
 // Vérifications statiques. Usage : node tests/check.mjs
 import fs from 'fs';
 import path from 'path';
@@ -8,7 +9,7 @@ const ok = (c, msg) => { n++; if (!c) { fail++; console.log('ÉCHEC ' + msg); } 
 const { SCIENCE, VERSION, SOURCES, UNDERSTAND, SOOTHE, OAT, AVOID, CONSULT, ROUTINE, QUIZ, J_METRICS, ANTI, FLARE, WORD_SRC, WORDS } = await import(path.join(root, 'js/data.js'));
 const html = rd('index.html'), app = rd('js/app.js'), data = rd('js/data.js'), sw = rd('sw.js'), man = JSON.parse(rd('manifest.webmanifest'));
 
-ok(VERSION === '1.2.0' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
+ok(VERSION === '1.2.1' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
 const shell = [...(sw.match(/const SHELL = \[[\s\S]*?\];/) || [''])[0].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 const missing = shell.filter((u) => u !== './' && !fs.existsSync(path.join(root, u)));
 ok(missing.length === 0, 'précache : tous les fichiers existent ' + missing.join(','));
@@ -54,5 +55,10 @@ ok(!/audio|voice/i.test(app), 'pas de voix');
 ok(SCIENCE.items.length === 19 && SCIENCE.items.every((x) => x.src?.length), 'science : 19 fiches avec sources');
 ok(CONSULT.emergencyExample === 'Appelle le 911 si tu as de la difficulté à respirer, ou si ton visage ou tes lèvres enflent.', 'urgence : exemple concret pour le 911');
 ok(QUIZ.length === 16, 'quiz : 16 questions');
+const publishedText = shell.filter((f) => /\.(js|html|webmanifest)$/.test(f) && fs.existsSync(path.join(root, f)));
+const rubbing = publishedText.flatMap((f) => rubbingProblems(rd(f)).map((s) => f + ' : ' + s));
+ok(rubbing.length === 0, 'aucun conseil de frotter : ' + rubbing.join(' | '));
+const cycle = UNDERSTAND.find((s) => s.id === 'cycle');
+ok(cycle.blocks.some((b) => /tapoter doucement.*sans frotter/.test(b.text || '')) && cycle.src.join(',') === 'esc-about,nhs,aad-home', 'Comprendre : tapoter sans frotter, mêmes sources');
 console.log((n - fail) + '/' + n + ' vérifications réussies, ' + fail + ' échec(s)');
 process.exit(fail ? 1 : 0);

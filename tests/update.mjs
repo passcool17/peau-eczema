@@ -12,7 +12,7 @@ let old = process.argv[2];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'eczema-update-'));
 if (!old) {
   old = path.join(tmp, 'old'); fs.mkdirSync(old);
-  const tar = execFileSync('git', ['archive', 'd192858'], { cwd: root, maxBuffer: 50 * 1024 * 1024 });
+  const tar = execFileSync('git', ['archive', '70b3349'], { cwd: root, maxBuffer: 50 * 1024 * 1024 });
   execFileSync('tar', ['-x', '-C', old], { input: tar });
 }
 const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png', '.svg':'image/svg+xml', '.webmanifest':'application/manifest+json', '.woff2':'font/woff2', '.json':'application/json' };
