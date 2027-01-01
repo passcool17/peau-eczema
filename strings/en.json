@@ -1,0 +1,13 @@
+{
+  "appName": "Skin & Eczema · gentle care",
+  "tagline": "Gentle care for itchy skin",
+  "nav": {
+    "home": "Home",
+    "understand": "Understand",
+    "soothe": "Soothe",
+    "track": "My log",
+    "quiz": "Quiz"
+  },
+  "disclaimer": "Educational app, not medical advice. Gentle care complements a doctor's treatment; it does not replace it.",
+  "note": "Working strings file. The released interface is in French."
+}

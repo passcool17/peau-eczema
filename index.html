@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peau &amp; Eczéma · soins doux</title>
+<meta name="description" content="Appli éducative pour ados : comprendre l’eczéma et le soulager avec des soins doux et naturels. Bain d’avoine, journal des poussées, routine et quiz. Rien n’est envoyé.">
+<meta name="theme-color" content="#fbf5ef">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="PassCool">
+<meta property="og:title" content="Peau &amp; Eczéma · soins doux">
+<meta property="og:description" content="Comprendre l’eczéma et le soulager avec des soins doux et naturels, expliqué simplement pour les ados. Bain d’avoine, journal, routine et quiz.">
+<meta property="og:url" content="https://passcool17.github.io/peau-eczema/">
+<meta property="og:image" content="https://passcool17.github.io/peau-eczema/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Peau &amp; Eczéma : une ado souriante et une feuille verte">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Peau &amp; Eczéma · soins doux">
+<meta name="twitter:description" content="Comprendre l’eczéma et le soulager avec des soins doux et naturels, expliqué simplement pour les ados.">
+<meta name="twitter:image" content="https://passcool17.github.io/peau-eczema/og-card.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Peau &amp; Eczéma, accueil">
+    <img src="icons/icon.svg" alt="" width="32" height="32">
+    <span>Peau &amp; Eczéma</span>
+  </a>
+  <a class="icon-btn" href="#/apropos" aria-label="À propos et confidentialité" id="about-btn"></a>
+</header>
+<main id="main" tabindex="-1"></main>
+<nav class="tabs" aria-label="Navigation principale" id="tabs"></nav>
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-title"></h2>
+    <button type="button" class="icon-btn" id="sheet-close" aria-label="Fermer"></button>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Cette appli a besoin de JavaScript pour être interactive. Active JavaScript dans ton navigateur.</p></noscript>
+<script>
+// Recharge une seule fois quand une nouvelle version prend le contrôle (pas à la toute première installation).
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController) { hadController = true; return; }
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
+})();
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

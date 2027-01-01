@@ -1,0 +1,52 @@
+// Vérifications statiques. Usage : node tests/check.mjs
+import fs from 'fs';
+import path from 'path';
+const root = new URL('../', import.meta.url).pathname;
+const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+let fail = 0, n = 0;
+const ok = (c, msg) => { n++; if (!c) { fail++; console.log('ÉCHEC ' + msg); } else console.log('OK    ' + msg); };
+const { VERSION, SOURCES, UNDERSTAND, SOOTHE, OAT, AVOID, CONSULT, ROUTINE, QUIZ, J_METRICS } = await import(path.join(root, 'js/data.js'));
+const html = rd('index.html'), app = rd('js/app.js'), data = rd('js/data.js'), sw = rd('sw.js'), man = JSON.parse(rd('manifest.webmanifest'));
+
+ok(VERSION === '1.0.0' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
+const shell = [...(sw.match(/const SHELL = \[[\s\S]*?\];/) || [''])[0].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+const missing = shell.filter((u) => u !== './' && !fs.existsSync(path.join(root, u)));
+ok(missing.length === 0, 'précache : tous les fichiers existent ' + missing.join(','));
+for (const f of ['index.html', 'css/style.css', 'js/app.js', 'js/data.js', 'js/avatar.js', 'og-card.png', 'manifest.webmanifest']) ok(shell.includes(f), 'précache contient ' + f);
+ok(sw.includes("k.startsWith('peau-eczema-')"), 'le SW ne nettoie que ses propres caches');
+
+ok(QUIZ.length >= 12, 'quiz : ' + QUIZ.length + ' questions');
+ok(QUIZ.every((q) => q.a.length === 3 && q.c >= 0 && q.c < 3 && q.why), 'quiz : 3 choix, bonne réponse et explication');
+ok(J_METRICS.map((m) => m[0]).join('') === 'drsz', 'journal : démangeaisons, rougeurs, sécheresse, sommeil');
+ok(['matin', 'soir', 'bain'].every((k) => ROUTINE[k].length >= 3), 'routine matin, soir, après le bain');
+ok(OAT.steps.length >= 4 && OAT.steps.some((s) => s.timer), 'bain d’avoine pas à pas avec minuteur');
+ok(AVOID.length >= 8 && SOOTHE.length >= 8 && UNDERSTAND.length >= 5, 'sections Comprendre / Soulager / À éviter');
+ok(CONSULT.urgent.length >= 4 && /herpétique/.test(CONSULT.urgentNote), 'Quand consulter + eczéma herpétique');
+
+const ids = new Set(SOURCES.map((s) => s.id));
+const refs = [];
+const walk = (x) => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (Array.isArray(x.src)) refs.push(...x.src); Object.values(x).forEach(walk); } };
+[UNDERSTAND, SOOTHE, OAT, CONSULT, QUIZ].forEach(walk);
+AVOID.forEach((a) => refs.push(...a[2]));
+ok(refs.every((r) => ids.has(r)), 'toutes les sources citées existent');
+ok(SOURCES.every((s) => s.title && s.org && s.year && /^https:\/\//.test(s.url)), 'sources : titre, organisme, année, lien');
+ok(!SOURCES.some((s) => /cochrane/i.test(s.title + s.org + s.url)) && !/cochrane/i.test(data + app), 'aucune source Cochrane');
+const unused = SOURCES.filter((s) => !refs.includes(s.id)).map((s) => s.id);
+ok(unused.length === 0, 'chaque source est utilisée ' + unused.join(','));
+
+ok(/<html lang="fr">/.test(html), 'lang=fr');
+ok(/property="og:image" content="https:\/\/passcool17\.github\.io\/peau-eczema\/og-card\.png"/.test(html) && /twitter:card" content="summary_large_image"/.test(html), 'balises OG et Twitter');
+const png = fs.readFileSync(path.join(root, 'og-card.png'));
+ok(png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630, 'og-card.png 1200×630');
+ok(man.name === 'Peau & Eczéma · soins doux' && man.display === 'standalone', 'manifeste');
+ok(html.includes('controllerchange') && /class="skip" href="#main"/.test(html) && /skip'\)\.addEventListener\('click'/.test(app), 'mise à jour SW et lien d’évitement');
+
+const all = html + app + data + rd('manifest.webmanifest') + sw + rd('icons/icon.svg');
+ok(!/camille|pascal|coulombe/i.test(all + rd('README.md')), 'aucun prénom ni détail personnel');
+const ext = [...(html + rd('css/style.css') + app).matchAll(/(?:src|href)=["'](https?:)?\/\//g)];
+ok(ext.length === 0, 'aucune ressource externe chargée (' + ext.length + ')');
+ok(!/https?:\/\/[^"' ]*(cdn|googleapis|gstatic|unpkg)/.test(all), 'aucun CDN');
+ok(/peau-ph-ado/.test(data), 'lien vers Ma peau et son pH');
+ok(!/audio|voice/i.test(app), 'pas de voix');
+console.log((n - fail) + '/' + n + ' vérifications réussies, ' + fail + ' échec(s)');
+process.exit(fail ? 1 : 0);

@@ -1,0 +1,31 @@
+// Passage de minuit avec l'appli ouverte, sans recharger. Usage : node tests/midnight.mjs [URL]
+import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
+const base = process.argv[2] || 'http://127.0.0.1:8831/';
+let fail = 0;
+const ok = (c, m) => { if (!c) fail++; console.log((c ? 'OK    ' : 'ÉCHEC ') + m); };
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, timezoneId: 'America/Toronto' });
+const p = await ctx.newPage();
+await p.clock.install({ time: new Date('2026-12-31T23:58:00-05:00') });
+await p.goto(base + '#/routine', { waitUntil: 'networkidle' });
+await p.click('input[data-routine="m-hyd"]');
+await p.click('input[data-routine="s-hyd"]');
+ok(await p.isChecked('input[data-routine="m-hyd"]'), 'avant minuit : case cochée');
+await p.clock.fastForward('03:00');
+await p.waitForTimeout(500);
+ok(!(await p.isChecked('input[data-routine="m-hyd"]')) && !(await p.isChecked('input[data-routine="s-hyd"]')), 'après minuit, sans recharger : cases décochées');
+ok(/0 sur 8/.test(await p.locator('#routine-status').innerText()), 'après minuit : ' + (await p.locator('#routine-status').innerText()));
+// toucher une ancienne case après minuit doit cocher (pas décocher)
+await p.goto(base + '#/avoine', { waitUntil: 'networkidle' });
+await p.click('input[data-oat="1"]');
+await p.clock.fastForward('24:00:00');
+await p.waitForTimeout(300);
+await p.click('input[data-oat="1"]');
+ok(await p.isChecked('input[data-oat="1"]'), 'bain d’avoine : toucher après minuit coche la case du nouveau jour');
+const st = await p.evaluate(() => JSON.parse(localStorage.getItem('eczema.v1')));
+ok(st.oat.day === '2027-01-02' && st.oat.done.includes(1), 'stockage : jour ' + st.oat.day);
+await p.goto(base + '#/suivi', { waitUntil: 'networkidle' });
+ok(/2 janv/.test(await p.locator('#j-today').innerText()), 'journal : nouveau jour affiché (' + (await p.locator('#j-today').innerText()) + ')');
+console.log(fail + ' échec(s)');
+await b.close();
+process.exit(fail ? 1 : 0);
