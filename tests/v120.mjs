@@ -27,7 +27,7 @@ const groups = {
   'pas-prouve': [
     ['probiotiques', /probiotiques/i], ['omega-3', /oméga-3/i], ['onagre', /onagre/i],
     ['soie', /soie/i], ['suif', /suif/i], ['karite', /karité/i],
-    ['aloes', /aloès/i], ['miel', /miel/i], ['adoucisseurs', /adoucisseurs/i], ['ricin', /ricin/i],
+    ['aloes', /aloès/i], ['miel', /miel/i], ['adoucisseurs', /adoucisseurs/i], ['ricin', /ricin/i], ['quercetine', /quercétine/i],
   ],
   mythes: [
     ['mythe-regimes', /carnivore/i], ['mythe-nigelle', /nigelle/i], ['mythe-olive', /olive/i],
@@ -333,12 +333,12 @@ await section('Accessibilité', async () => {
 
 await section('Version et hors ligne', async () => {
   await go('#/apropos');
-  ok((await text()).includes('version 1.2.2'), 'À propos : version 1.2.2');
+  ok((await text()).includes('version 1.2.3'), 'À propos : version 1.2.3');
   await go('#/science');
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.reload({ waitUntil: 'networkidle' });
   const keys = await p.evaluate(() => caches.keys());
-  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.2', 'cache du service worker : ' + keys.join(','));
+  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.3', 'cache du service worker : ' + keys.join(','));
   await shot('science-accueil');
   await p.locator('.sci-nav').scrollIntoViewIfNeeded().then(() => p.evaluate(() => { const e = document.querySelector('.sci-nav'); if (e) window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 84); }));
   await p.locator('[data-remedy="tournesol"]').evaluate((e) => { document.querySelectorAll('[data-remedy]').forEach((d) => d.open = d === e); });

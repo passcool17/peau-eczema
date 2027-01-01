@@ -9,7 +9,7 @@ const ok = (c, msg) => { n++; if (!c) { fail++; console.log('ÉCHEC ' + msg); } 
 const { SCIENCE, VERSION, SOURCES, UNDERSTAND, SOOTHE, OAT, AVOID, CONSULT, ROUTINE, QUIZ, J_METRICS, ANTI, FLARE, WORD_SRC, WORDS } = await import(path.join(root, 'js/data.js'));
 const html = rd('index.html'), app = rd('js/app.js'), data = rd('js/data.js'), sw = rd('sw.js'), man = JSON.parse(rd('manifest.webmanifest'));
 
-ok(VERSION === '1.2.2' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
+ok(VERSION === '1.2.3' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
 const shell = [...(sw.match(/const SHELL = \[[\s\S]*?\];/) || [''])[0].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 const missing = shell.filter((u) => u !== './' && !fs.existsSync(path.join(root, u)));
 ok(missing.length === 0, 'précache : tous les fichiers existent ' + missing.join(','));
@@ -52,7 +52,7 @@ ok(CONSULT.urgent.join(' ').includes('cloques douloureuses') && CONSULT.urgent.j
 ok(Object.keys(WORDS).every((k) => WORD_SRC[k]?.src?.length) && [...ANTI.steps, ...FLARE.steps].every((x) => x.src?.length), 'lexique et parcours guidés : sources directes');
 ok(/peau-ph-ado/.test(data), 'lien vers Ma peau et son pH');
 ok(!/audio|voice/i.test(app), 'pas de voix');
-ok(SCIENCE.items.length === 21 && SCIENCE.items.every((x) => x.src?.length), 'science : 21 fiches avec sources');
+ok(SCIENCE.items.length === 22 && SCIENCE.items.every((x) => x.src?.length), 'science : 22 fiches avec sources');
 const castor = SCIENCE.items.find((x) => x.id === 'ricin');
 const castorMyth = SCIENCE.items.find((x) => x.id === 'mythe-ricin');
 const sourceUrls = Object.fromEntries(SOURCES.map((s) => [s.id, s.url]));

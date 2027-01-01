@@ -255,5 +255,15 @@
     "mythTitle": "Castor oil cures eczema.",
     "mythText": "Some very popular posts on X present castor oil packs or castor oil applied at bedtime as an eczema cure, but there is no evidence that it cures eczema.",
     "mythBadge": "Myth"
+  },
+  "v1_2_3": {
+    "title": "Quercetin",
+    "badge": "Not proven",
+    "text": [
+      "Quercetin is found in onions, apples and berries. In the lab, it calms inflammation in human skin cells (keratinocytes, according to Beken et al., 2020) and in mice.",
+      "There is no real trial on eczema in humans, and none in teenagers. A 2025 narrative review (a summary of studies) found only two small human trials: they were about allergies and used quercetin alone."
+    ],
+    "note": "Promising in the lab, not proven in humans. In fruit and vegetables: yes. As a pill: ask a doctor (possible interactions).",
+    "tab": "Not proven, {count} cards"
   }
 }

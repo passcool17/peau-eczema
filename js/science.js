@@ -65,7 +65,10 @@ export function createScience({ $, main, icon, esc, srcLine, buzz, announce, her
       '<section class="sci-hero nat-hero" aria-labelledby="sci-title"><div class="nat-hero-top"><div class="stack"><h1 id="sci-title">' + esc(U.title) + '</h1></div>' +
       heroArt().replace('class="hero-art"', 'class="nat-art"') + '</div><p>' + esc(U.intro) + '</p></section>' +
       '<div class="sci-nav"><div class="sci-tabs" role="tablist" aria-label="' + esc(U.tabs) + '">' +
-      SCIENCE.groups.map((g) => '<button type="button" role="tab" id="sci-tab-' + g.id + '" data-science="' + g.id + '" aria-selected="' + (g.id === group) + '" tabindex="' + (g.id === group ? '0' : '-1') + '" aria-controls="sci-panel-' + g.id + '">' + esc(g.label) + '</button>').join('') +
+      SCIENCE.groups.map((g) => '<button type="button" role="tab" id="sci-tab-' + g.id + '" data-science="' + g.id + '" aria-selected="' + (g.id === group) + '" tabindex="' + (g.id === group ? '0' : '-1') + '" aria-controls="sci-panel-' + g.id + '"' +
+        (g.id === 'pas-prouve'
+          ? ' aria-label="' + esc(g.label) + ', ' + itemsOf(g.id).length + ' fiches"><span class="sci-tab-meta">' + icon('question') + '<span class="sci-tab-count" aria-hidden="true">' + itemsOf(g.id).length + '</span></span><span class="sci-tab-label">' + esc(g.label) + '</span>'
+          : '>' + esc(g.label)) + '</button>').join('') +
       '</div></div>' +
       SCIENCE.groups.map((g) => '<section class="sci-panel" role="tabpanel" id="sci-panel-' + g.id + '" data-science-panel="' + g.id + '" aria-labelledby="sci-tab-' + g.id + '"' + (g.id === group ? '' : ' hidden') + '>' +
         '<div class="sci-panel-head"><p>' + esc(g.intro) + '</p><button type="button" class="btn ghost sci-all"' + (g.id === group ? ' id="sci-all"' : '') + ' data-sci-all="' + g.id + '">' + esc(allLabel(g.id)) + '</button></div>' +

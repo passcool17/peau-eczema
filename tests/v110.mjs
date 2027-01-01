@@ -321,9 +321,9 @@ await section('Confidentialité et version', async () => {
   ok(!/camille|pascal|coulombe/i.test(all), 'aucun prénom');
   ok(!/\bPOEM\b/.test(all), 'POEM absent tant que l’utilisation n’est pas autorisée');
   await go('#/apropos');
-  ok((await text()).includes('version 1.2.2'), 'À propos : version 1.2.2');
+  ok((await text()).includes('version 1.2.3'), 'À propos : version 1.2.3');
   const keys = await p.evaluate(async () => { await navigator.serviceWorker.ready; return caches.keys(); });
-  ok(keys.includes('peau-eczema-1.2.2'), 'cache du service worker : ' + keys.join(','));
+  ok(keys.includes('peau-eczema-1.2.3'), 'cache du service worker : ' + keys.join(','));
   await ctx.setOffline(true);
   await p.goto(base + '#/poussee', { waitUntil: 'load' });
   await p.waitForTimeout(300);

@@ -25,6 +25,12 @@
   --bad-soft: #f8e0de;
   --warn: #8a5a12;
   --warn-soft: #f8ecd2;
+  --amber: #f3c063;
+  --amber-hover: #ecb34d;
+  --amber-ink: #38270c;
+  --amber-strong: #8c4809;
+  --amber-strong-hover: #763b06;
+  --amber-badge: #fff8e8;
   --focus: #1d4f7a;
   --shadow: 0 1px 2px rgb(70 50 35 / .06), 0 6px 18px rgb(70 50 35 / .06);
   --r-s: 12px;
@@ -595,6 +601,16 @@ html, body { overflow-x: clip; }
 .sci-tabs [role="tab"][aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .sci-tabs [role="tab"]:hover, .sci-tabs [role="tab"]:focus-visible { border-color: var(--accent); }
 .sci-tabs [role="tab"]:active { transform: scale(.97); }
+.sci-tabs { grid-template-columns: minmax(0, .95fr) minmax(0, 1.5fr) minmax(0, .8fr); }
+.sci-tabs #sci-tab-pas-prouve { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-1); min-height: 72px; padding-inline: 2px; background: var(--amber); border-color: var(--amber-strong); color: var(--amber-ink); font-size: 1.0625rem; font-weight: 800; }
+.sci-tab-meta { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1); }
+.sci-tab-meta svg.i { width: 20px; height: 20px; }
+.sci-tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; min-height: 22px; padding: 0 var(--s-1); border-radius: 999px; background: var(--amber-badge); color: var(--amber-ink); font-size: .875rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.sci-tabs #sci-tab-pas-prouve[aria-selected="true"] { background: var(--amber-strong); border-color: var(--amber-strong); color: var(--on-accent); }
+.sci-tabs #sci-tab-pas-prouve[aria-selected="true"] .sci-tab-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sci-tabs #sci-tab-pas-prouve:hover { background: var(--amber-hover); border-color: var(--amber-strong); }
+.sci-tabs #sci-tab-pas-prouve[aria-selected="true"]:hover { background: var(--amber-strong-hover); border-color: var(--amber-strong-hover); }
+.sci-tabs #sci-tab-pas-prouve:focus-visible { border-color: var(--focus); }
 .sci-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
 .sci-panel[hidden] { display: none; }
 .sci-panel-head { display: grid; gap: var(--s-1); }

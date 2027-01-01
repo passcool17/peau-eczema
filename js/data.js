@@ -1,5 +1,5 @@
 // Contenu de « Peau & Eczéma · soins doux ». Chaque bloc renvoie à ses sources (ids de SOURCES).
-export const VERSION = '1.2.2';
+export const VERSION = '1.2.3';
 export const OTHER_APP = 'https://passcool17.github.io/peau-ph-ado/';
 
 const pm = (id) => 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=' + id + '&rettype=abstract&retmode=text';
@@ -71,6 +71,8 @@ export const SOURCES = [
   { id: "nice", title: "Atopic eczema in under 12s: diagnosis and management (CG57), Recommendations", org: "NICE (Royaume-Uni)", year: "s. d.", url: "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations" },
   { id: "mnt-castor", title: "Can castor oil help treat eczema?", org: "Medical News Today", year: "2025", url: "https://www.medicalnewstoday.com/articles/castor-oil-for-eczema" },
   { id: "castor-allergy", title: "Allergic contact dermatitis from 12-hydroxystearic Acid and hydrogenated castor oil (Shaw)", org: "Dermatitis", year: "2009", url: pm(19958732), note: "Résumé PubMed (PMID 19958732)" },
+  { id: "beken-2020", title: "Quercetin Improves Inflammation, Oxidative Stress, and Impaired Wound Healing in Atopic Dermatitis Model of Human Keratinocytes", org: "Pediatric Allergy, Immunology, and Pulmonology", year: "2020", url: pm(34678092), note: "Résumé PubMed (PMID 34678092)" },
+  { id: "quercetine-2025", title: "Quercetin and Its Lecithin-Based Formulation: Potential Applications for Allergic Diseases Based on a Narrative Review", org: "Nutrients", year: "2025", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073759/" },
 ];
 
 // ---------- Comprendre ----------
@@ -618,6 +620,22 @@ export const SCIENCE = {
         "aad-weep"
       ],
       "note": "Parle à un adulte de confiance avant de l’essayer. Pour l’essayer, mets-en un peu sur une petite zone de peau saine et observe pendant plusieurs jours. Arrête si ta peau rougit ou démange. N’en mets jamais sur une peau qui suinte (du liquide s’écoule), qui est fissurée ou qui est infectée."
+    },
+    {
+      "id": "quercetine",
+      "group": "pas-prouve",
+      "icon": "leaf",
+      "badge": "Pas prouvé",
+      "title": "Quercétine",
+      "text": [
+        "On trouve la quercétine dans l’oignon, la pomme et les petits fruits. En laboratoire, elle calme l’inflammation dans des cellules de peau humaine (les kératinocytes, d’après Beken et al., 2020) et chez la souris.",
+        "Il n’y a aucun vrai essai sur l’eczéma chez l’humain, et aucun chez les ados. Une revue narrative de 2025 (un résumé d’études) n’a trouvé que deux petits essais chez l’humain : ils portaient sur les allergies et utilisaient la quercétine seule."
+      ],
+      "src": [
+        "beken-2020",
+        "quercetine-2025"
+      ],
+      "note": "Prometteuse en labo, pas prouvée chez l’humain. Dans les fruits et légumes : oui. En pilule : demander au médecin (interactions possibles)."
     },
     {
       "id": "mythe-regimes",
