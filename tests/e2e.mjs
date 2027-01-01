@@ -139,7 +139,7 @@ await p.setViewportSize({ width: 412, height: 915 });
 // service worker + hors ligne
 await go('#/');
 const swState = await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; return { scope: r.scope, keys: await caches.keys() }; });
-ok(swState.keys.includes('peau-eczema-1.2.1'), 'SW : cache ' + swState.keys.join(','));
+ok(swState.keys.includes('peau-eczema-1.2.2'), 'SW : cache ' + swState.keys.join(','));
 await p.waitForTimeout(800);
 await ctx.setOffline(true);
 await p.goto(base + '#/soulager', { waitUntil: 'load' }).catch(() => {});

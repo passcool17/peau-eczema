@@ -1,5 +1,5 @@
 // Contenu de « Peau & Eczéma · soins doux ». Chaque bloc renvoie à ses sources (ids de SOURCES).
-export const VERSION = '1.2.1';
+export const VERSION = '1.2.2';
 export const OTHER_APP = 'https://passcool17.github.io/peau-ph-ado/';
 
 const pm = (id) => 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=' + id + '&rettype=abstract&retmode=text';
@@ -69,6 +69,8 @@ export const SOURCES = [
   { id: "nccih-skin", title: "Skin Conditions and Complementary Health Approaches", org: "NCCIH, National Institutes of Health (États-Unis)", year: "s. d.", url: "https://www.nccih.nih.gov/health/providers/digest/skin-conditions-and-complementary-health-approaches" },
   { id: "aloe", title: "Aloe Vera: Usefulness and Safety", org: "NCCIH, National Institutes of Health (États-Unis)", year: "s. d.", url: "https://www.nccih.nih.gov/health/aloe-vera" },
   { id: "nice", title: "Atopic eczema in under 12s: diagnosis and management (CG57), Recommendations", org: "NICE (Royaume-Uni)", year: "s. d.", url: "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations" },
+  { id: "mnt-castor", title: "Can castor oil help treat eczema?", org: "Medical News Today", year: "2025", url: "https://www.medicalnewstoday.com/articles/castor-oil-for-eczema" },
+  { id: "castor-allergy", title: "Allergic contact dermatitis from 12-hydroxystearic Acid and hydrogenated castor oil (Shaw)", org: "Dermatitis", year: "2009", url: pm(19958732), note: "Résumé PubMed (PMID 19958732)" },
 ];
 
 // ---------- Comprendre ----------
@@ -600,6 +602,24 @@ export const SCIENCE = {
       ]
     },
     {
+      "id": "ricin",
+      "group": "pas-prouve",
+      "icon": "droplets",
+      "badge": "Pas prouvé",
+      "title": "Huile de ricin",
+      "text": [
+        "Aucun essai contrôlé (une étude qui compare des groupes) n’a démontré que l’huile de ricin soigne l’eczéma atopique. C’est seulement un émollient épais (un produit qui hydrate) : elle forme une couche qui aide la peau à garder son eau.",
+        "L’huile de ricin et son principal composant, l’acide ricinoléique, sont des allergènes connus : ils peuvent causer une allergie de la peau (dermatite allergique de contact). Cette réaction peut aggraver une peau déjà abîmée par l’eczéma."
+      ],
+      "src": [
+        "mnt-castor",
+        "castor-allergy",
+        "aad-test",
+        "aad-weep"
+      ],
+      "note": "Parle à un adulte de confiance avant de l’essayer. Pour l’essayer, mets-en un peu sur une petite zone de peau saine et observe pendant plusieurs jours. Arrête si ta peau rougit ou démange. N’en mets jamais sur une peau qui suinte (du liquide s’écoule), qui est fissurée ou qui est infectée."
+    },
+    {
       "id": "mythe-regimes",
       "group": "mythes",
       "icon": "ban",
@@ -669,6 +689,19 @@ export const SCIENCE = {
         "aad-guidelines-2026",
         "tallow-2025",
         "hidden-steroids"
+      ]
+    },
+    {
+      "id": "mythe-ricin",
+      "group": "mythes",
+      "icon": "search",
+      "badge": "Mythe",
+      "title": "L’huile de ricin guérit l’eczéma.",
+      "text": [
+        "Des publications très partagées sur X présentent les compresses d’huile de ricin ou l’huile de ricin appliquée au coucher comme un remède contre l’eczéma, mais il n’y a aucune preuve qu’elle le guérisse."
+      ],
+      "src": [
+        "mnt-castor"
       ]
     }
   ],

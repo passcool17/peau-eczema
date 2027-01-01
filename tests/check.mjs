@@ -9,7 +9,7 @@ const ok = (c, msg) => { n++; if (!c) { fail++; console.log('ÉCHEC ' + msg); } 
 const { SCIENCE, VERSION, SOURCES, UNDERSTAND, SOOTHE, OAT, AVOID, CONSULT, ROUTINE, QUIZ, J_METRICS, ANTI, FLARE, WORD_SRC, WORDS } = await import(path.join(root, 'js/data.js'));
 const html = rd('index.html'), app = rd('js/app.js'), data = rd('js/data.js'), sw = rd('sw.js'), man = JSON.parse(rd('manifest.webmanifest'));
 
-ok(VERSION === '1.2.1' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
+ok(VERSION === '1.2.2' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
 const shell = [...(sw.match(/const SHELL = \[[\s\S]*?\];/) || [''])[0].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 const missing = shell.filter((u) => u !== './' && !fs.existsSync(path.join(root, u)));
 ok(missing.length === 0, 'précache : tous les fichiers existent ' + missing.join(','));
@@ -52,7 +52,16 @@ ok(CONSULT.urgent.join(' ').includes('cloques douloureuses') && CONSULT.urgent.j
 ok(Object.keys(WORDS).every((k) => WORD_SRC[k]?.src?.length) && [...ANTI.steps, ...FLARE.steps].every((x) => x.src?.length), 'lexique et parcours guidés : sources directes');
 ok(/peau-ph-ado/.test(data), 'lien vers Ma peau et son pH');
 ok(!/audio|voice/i.test(app), 'pas de voix');
-ok(SCIENCE.items.length === 19 && SCIENCE.items.every((x) => x.src?.length), 'science : 19 fiches avec sources');
+ok(SCIENCE.items.length === 21 && SCIENCE.items.every((x) => x.src?.length), 'science : 21 fiches avec sources');
+const castor = SCIENCE.items.find((x) => x.id === 'ricin');
+const castorMyth = SCIENCE.items.find((x) => x.id === 'mythe-ricin');
+const sourceUrls = Object.fromEntries(SOURCES.map((s) => [s.id, s.url]));
+const castorSources = {
+  'mnt-castor': 'https://www.medicalnewstoday.com/articles/castor-oil-for-eczema',
+  'castor-allergy': 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19958732&rettype=abstract&retmode=text',
+};
+ok(castor?.group === 'pas-prouve' && castor.title === 'Huile de ricin' && Object.entries(castorSources).every(([id, url]) => castor.src.includes(id) && sourceUrls[id] === url), 'huile de ricin : fiche dans Pas prouvé avec Medical News Today et PubMed');
+ok(castorMyth?.group === 'mythes' && castorMyth.src.includes('mnt-castor'), 'huile de ricin : mythe avec sa source');
 ok(CONSULT.emergencyExample === 'Appelle le 911 si tu as de la difficulté à respirer, ou si ton visage ou tes lèvres enflent.', 'urgence : exemple concret pour le 911');
 ok(QUIZ.length === 16, 'quiz : 16 questions');
 const publishedText = shell.filter((f) => /\.(js|html|webmanifest)$/.test(f) && fs.existsSync(path.join(root, f)));

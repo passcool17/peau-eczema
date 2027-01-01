@@ -1,4 +1,4 @@
-// Mise à jour depuis une ancienne version (1.1.0 par défaut) vers la version actuelle en un rechargement manuel.
+// Mise à jour depuis une ancienne version (1.2.1 par défaut) vers la version actuelle en un rechargement manuel.
 // Usage : node tests/update.mjs [dossier de l'ancienne version]
 import { chromium } from '/workspace/pilier-work/node_modules/playwright-core/index.mjs';
 import http from 'http';
@@ -12,7 +12,7 @@ let old = process.argv[2];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'eczema-update-'));
 if (!old) {
   old = path.join(tmp, 'old'); fs.mkdirSync(old);
-  const tar = execFileSync('git', ['archive', '70b3349'], { cwd: root, maxBuffer: 50 * 1024 * 1024 });
+  const tar = execFileSync('git', ['archive', 'de0ded4'], { cwd: root, maxBuffer: 50 * 1024 * 1024 });
   execFileSync('tar', ['-x', '-C', old], { input: tar });
 }
 const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png', '.svg':'image/svg+xml', '.webmanifest':'application/manifest+json', '.woff2':'font/woff2', '.json':'application/json' };

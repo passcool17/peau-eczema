@@ -27,11 +27,11 @@ const groups = {
   'pas-prouve': [
     ['probiotiques', /probiotiques/i], ['omega-3', /oméga-3/i], ['onagre', /onagre/i],
     ['soie', /soie/i], ['suif', /suif/i], ['karite', /karité/i],
-    ['aloes', /aloès/i], ['miel', /miel/i], ['adoucisseurs', /adoucisseurs/i],
+    ['aloes', /aloès/i], ['miel', /miel/i], ['adoucisseurs', /adoucisseurs/i], ['ricin', /ricin/i],
   ],
   mythes: [
     ['mythe-regimes', /carnivore/i], ['mythe-nigelle', /nigelle/i], ['mythe-olive', /olive/i],
-    ['mythe-intestin', /intestin/i], ['mythe-remplacement', /prescri/i],
+    ['mythe-intestin', /intestin/i], ['mythe-remplacement', /prescri/i], ['mythe-ricin', /ricin/i],
   ],
 };
 const cochrane = /cochrane|(?:id=|pubmed\/|pubmed\.ncbi\.nlm\.nih\.gov\/)(?:18254073|22336810|23633319|25598014|28166390|30480774)\b/i;
@@ -87,6 +87,63 @@ await section('Contenu et sources', async () => {
   ok(/pharmacien|médecin|professionnel/i.test(await p.locator('[data-remedy="vitamine-d"]').textContent()), 'vitamine D : parler à un professionnel');
   ok(/stéroïdes|corticostéroïdes|cortisone/i.test(await p.locator('[data-remedy="mythe-remplacement"]').textContent()), 'crèmes « naturelles » : médicaments cachés');
   ok(all.length > 100, 'contenu de la page lu');
+});
+
+await section('Huile de ricin (1.2.2)', async () => {
+  await p.setViewportSize({ width: 412, height: 915 });
+  await p.goto('about:blank');
+  await go('#/');
+  await p.click('[data-view="home"] [data-entry="science"]');
+  await p.waitForTimeout(200);
+  await p.click('#sci-tab-pas-prouve');
+  const card = p.locator('[data-science-panel="pas-prouve"] [data-remedy="ricin"]');
+  const found = await card.count();
+  ok(found === 1 && await card.isVisible(), 'huile de ricin : fiche présente dans Pas prouvé');
+  if (found !== 1) return;
+  if (!(await card.evaluate((e) => e.open))) await card.locator('summary').click();
+  const t = norm(await card.innerText());
+  ok(/huile de ricin/i.test(t) && /aucun essai contrôlé/i.test(t) && /émollient/i.test(t), 'huile de ricin : aucun essai contrôlé, simple émollient');
+  ok(/acide ricinoléique/i.test(t) && /dermatite allergique de contact/i.test(t), 'huile de ricin : risque d’allergie expliqué');
+  ok(/peau saine/i.test(t) && /plusieurs jours/i.test(t) && /adulte de confiance/i.test(t), 'huile de ricin : test sur peau saine et adulte de confiance');
+  ok(/jamais/i.test(t) && /suinte/i.test(t) && /fissurée/i.test(t) && /infectée/i.test(t), 'huile de ricin : jamais sur peau suintante, fissurée ou infectée');
+  const expected = [
+    ['mnt-castor', 'https://www.medicalnewstoday.com/articles/castor-oil-for-eczema'],
+    ['castor-allergy', 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19958732&rettype=abstract&retmode=text'],
+    ['aad-test', 'https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products'],
+    ['aad-weep', 'https://www.aad.org/public/diseases/eczema/insider/weeping-eczema'],
+  ];
+  const hrefs = await card.locator('.src-chip').evaluateAll((els) => els.filter((e) => e.checkVisibility()).map((e) => e.getAttribute('href')));
+  ok(JSON.stringify(hrefs) === JSON.stringify(expected.map(([id]) => '#/sources/' + id)), 'huile de ricin : liens vers ses sources (' + hrefs.join(', ') + ')');
+  for (const [id, url] of expected) {
+    await card.locator('.src-chip[href="#/sources/' + id + '"]').click();
+    await p.locator('#src-' + id).waitFor({ state: 'visible' });
+    const item = p.locator('#src-' + id);
+    const links = await item.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    const details = await item.innerText();
+    ok(links.includes(url) && details.includes(' · ') && await item.locator('a').first().isVisible(), 'huile de ricin : source ' + id + ' dans le tableau');
+    await p.locator('main .view > a.back').click();
+    await card.waitFor({ state: 'visible' });
+  }
+  await card.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 84));
+  await p.evaluate(() => document.fonts.ready);
+  await shot('huile-de-ricin');
+  if (out) await card.screenshot({ path: out + '/huile-de-ricin-fiche.png' });
+  await p.addScriptTag({ content: fs.readFileSync('/workspace/pilier-work/node_modules/axe-core/axe.min.js', 'utf8') });
+  const violations = await p.evaluate(async () => (await axe.run(document.querySelector('#sci-ricin'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] })).violations.map((x) => x.id));
+  ok(violations.length === 0, 'huile de ricin : axe ' + violations.join(','));
+  await p.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  ok(await card.evaluate((e) => e.scrollWidth <= e.clientWidth + 1) && await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'huile de ricin : aucun débordement à 200 %');
+  await p.evaluate(() => { document.documentElement.style.fontSize = ''; });
+
+  await p.click('#sci-tab-mythes');
+  const myth = p.locator('[data-science-panel="mythes"] [data-remedy="mythe-ricin"]');
+  ok(await myth.count() === 1, 'huile de ricin : mythe présent');
+  if (await myth.count()) {
+    await myth.locator('summary').click();
+    const mt = norm(await myth.innerText());
+    ok(/huile de ricin/i.test(mt) && /aucune preuve/i.test(mt) && await myth.locator('.src-chip[href="#/sources/mnt-castor"]').isVisible(), 'huile de ricin : mythe avec sa source');
+    if (out) await myth.screenshot({ path: out + '/huile-de-ricin-mythe.png' });
+  }
 });
 
 await section('Interactions', async () => {
@@ -276,12 +333,12 @@ await section('Accessibilité', async () => {
 
 await section('Version et hors ligne', async () => {
   await go('#/apropos');
-  ok((await text()).includes('version 1.2.1'), 'À propos : version 1.2.1');
+  ok((await text()).includes('version 1.2.2'), 'À propos : version 1.2.2');
   await go('#/science');
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.reload({ waitUntil: 'networkidle' });
   const keys = await p.evaluate(() => caches.keys());
-  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.1', 'cache du service worker : ' + keys.join(','));
+  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.2', 'cache du service worker : ' + keys.join(','));
   await shot('science-accueil');
   await p.locator('.sci-nav').scrollIntoViewIfNeeded().then(() => p.evaluate(() => { const e = document.querySelector('.sci-nav'); if (e) window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 84); }));
   await p.locator('[data-remedy="tournesol"]').evaluate((e) => { document.querySelectorAll('[data-remedy]').forEach((d) => d.open = d === e); });

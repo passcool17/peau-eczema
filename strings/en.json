@@ -243,5 +243,17 @@
   },
   "v1_2_1": {
     "itch": "If it itches, gently pat the skin next to it, without rubbing, or apply a cool compress."
+  },
+  "v1_2_2": {
+    "title": "Castor oil",
+    "badge": "Not proven",
+    "text": [
+      "No controlled trial has shown that castor oil treats atopic eczema. It is only a thick emollient (a moisturizing product): it forms a layer that helps keep moisture in the skin.",
+      "Castor oil and its main component, ricinoleic acid, can cause an allergy. This allergic reaction of the skin (allergic contact dermatitis) can make already damaged eczema skin worse."
+    ],
+    "note": "Talk to a trusted adult before trying it. If you try it, put a little on a small area of healthy skin and watch it for several days. Stop if your skin becomes red or itchy. Never put it on weeping, cracked or infected skin.",
+    "mythTitle": "Castor oil cures eczema.",
+    "mythText": "Some very popular posts on X present castor oil packs or castor oil applied at bedtime as an eczema cure, but there is no evidence that it cures eczema.",
+    "mythBadge": "Myth"
   }
 }
