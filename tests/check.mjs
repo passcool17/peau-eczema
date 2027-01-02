@@ -9,7 +9,7 @@ const ok = (c, msg) => { n++; if (!c) { fail++; console.log('ÉCHEC ' + msg); } 
 const { SCIENCE, VERSION, SOURCES, UNDERSTAND, SOOTHE, OAT, AVOID, CONSULT, ROUTINE, QUIZ, J_METRICS, ANTI, FLARE, WORD_SRC, WORDS } = await import(path.join(root, 'js/data.js'));
 const html = rd('index.html'), app = rd('js/app.js'), data = rd('js/data.js'), sw = rd('sw.js'), man = JSON.parse(rd('manifest.webmanifest'));
 
-ok(VERSION === '1.2.3' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
+ok(VERSION === '1.2.4' && sw.includes("const VERSION = '" + VERSION + "'"), 'version ' + VERSION + ' dans sw.js');
 const shell = [...(sw.match(/const SHELL = \[[\s\S]*?\];/) || [''])[0].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 const missing = shell.filter((u) => u !== './' && !fs.existsSync(path.join(root, u)));
 ok(missing.length === 0, 'précache : tous les fichiers existent ' + missing.join(','));

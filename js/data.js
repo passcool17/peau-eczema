@@ -1,5 +1,5 @@
 // Contenu de « Peau & Eczéma · soins doux ». Chaque bloc renvoie à ses sources (ids de SOURCES).
-export const VERSION = '1.2.3';
+export const VERSION = '1.2.4';
 export const OTHER_APP = 'https://passcool17.github.io/peau-ph-ado/';
 
 const pm = (id) => 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=' + id + '&rettype=abstract&retmode=text';

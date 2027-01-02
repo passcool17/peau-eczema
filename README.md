@@ -6,7 +6,7 @@ Application web mobile (PWA) éducative en français, pour les ados : comprendre
 
 ## État
 
-Version **1.2.3** (1er janv. 2027). HTML, CSS et JavaScript simples, sans étape de build, sans dépendance externe ni CDN. Aucun compte, aucun suivi, aucune voix. Routine, journal, compteur anti-grattage et scores restent dans le navigateur (`localStorage`, clé `eczema.v1`).
+Version **1.2.4** (1er janv. 2027). HTML, CSS et JavaScript simples, sans étape de build, sans dépendance externe ni CDN. Aucun compte, aucun suivi, aucune voix. Routine, journal, compteur anti-grattage et scores restent dans le navigateur (`localStorage`, clé `eczema.v1`).
 
 ## Fonctions
 
@@ -22,7 +22,7 @@ Version **1.2.3** (1er janv. 2027). HTML, CSS et JavaScript simples, sans étape
 - **Quiz** : 16 questions avec explication et sources, record gardé. L’ancien record sur 13 questions reste affiché comme tel jusqu’à la fin d’un nouveau quiz, puis il reste indiqué comme ancien record.
 - **Quand consulter** : signes à montrer à un médecin et signes urgents (cloques douloureuses, croûtes jaunes, infection possible, eczéma herpétique) ; parler à un adulte de confiance, Info-Santé 811 au Québec, 911 en cas d’urgence, par exemple en cas de difficulté à respirer ou d’enflure du visage ou des lèvres. Les soins doux complètent le traitement d’un médecin, sans le remplacer.
 - **Sources** et **À propos** (confidentialité, installation, effacement des données).
-- PWA : manifeste, icônes 180, 192, 512 et maskable, service worker manuel versionné (cache `peau-eczema-1.2.3`), mise à jour dès le premier rechargement.
+- PWA : manifeste, icônes 180, 192, 512 et maskable, service worker manuel versionné (cache `peau-eczema-1.2.4`), mise à jour dès le premier rechargement.
 - Balises Open Graph et Twitter Card (`summary_large_image`) avec `og-card.png` 1200×630.
 
 Navigation : les boutons de retour de la page Traitements naturels et de la page Sources suivent l’historique de la navigation. Depuis Sources, le retour ramène à la page et à la fiche consultées.
@@ -40,12 +40,14 @@ Navigation : les boutons de retour de la page Traitements naturels et de la page
 - `node tests/v120.mjs [URL]` : nouvelle page sur la science, sources de chaque fiche, onglets, activité « Prouvé ? », exemple du 911, cohérence, quiz et anciens records, absence de Cochrane et de prénom, texte à 200 %, cibles, axe, hors ligne.
 - Dans `tests/check.mjs` et `tests/v120.mjs` : huile de ricin dans « Pas prouvé », précautions, mythe et liens vers ses sources (ces contrôles échouent sur la 1.2.1, de0ded4).
 - `node tests/v121.mjs [URL]` : aucun conseil de frotter, origine de la page Traitements naturels après un détour, retour depuis Sources vers la page consultée, version et cache.
-- `node tests/update.mjs [dossier ancienne version]` : mise à jour depuis la 1.2.2 (par défaut) en un rechargement manuel, données conservées.
+- `node tests/update.mjs [dossier ancienne version]` : mise à jour depuis la 1.2.3 (par défaut) en un rechargement manuel, données conservées.
 - `node tests/v123.mjs [URL]` : quercétine dans « Pas prouvé », verdict et deux sources ; onglet « Pas prouvé » ambre, avec icône et nombre de fiches, à 412, 384 et 360 px (ces contrôles échouent sur la 1.2.2, 40dad49).
+- `node tests/v124.mjs [URL]` : noms accessibles des onglets conformes au texte visible, axe label-content-name-mismatch, version et cache (ces contrôles échouent sur la 1.2.3, 75dc21b).
 - `node tests/sources.mjs` : chaque source répond 200 sans redirection.
 
 ## Historique des versions
 
+- **1.2.4** (1er janv. 2027) : nom accessible de l’onglet « Pas prouvé » corrigé pour suivre le texte visible (« 11 Pas prouvé »).
 - **1.2.3** (1er janv. 2027) : quercétine ajoutée dans « Pas prouvé », avec deux nouvelles sources ; onglet « Pas prouvé » plus visible, ambre, avec une icône et le nombre de fiches.
 - **1.2.2** (1er janv. 2027) : huile de ricin ajoutée dans « Pas prouvé », avec ses risques d’allergie et ses précautions ; mythe sur l’huile de ricin comme remède contre l’eczéma ; deux nouvelles sources.
 - **1.2.1** (1er janv. 2027) : conseil de tapoter sans frotter et boutons de retour vers la page d’origine.
@@ -53,6 +55,6 @@ Navigation : les boutons de retour de la page Traitements naturels et de la page
 
 ## Prochaines étapes
 
-- Test de la 1.2.3 par le Testeur QA.
+- Test de la 1.2.4 par le Testeur QA.
 - Questionnaire POEM : non inclus, en attente de la réponse de l’Université de Nottingham (Centre of Evidence Based Dermatology).
 - Essai sur un vrai S20 FE (installation, vibration).

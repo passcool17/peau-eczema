@@ -67,7 +67,7 @@ export function createScience({ $, main, icon, esc, srcLine, buzz, announce, her
       '<div class="sci-nav"><div class="sci-tabs" role="tablist" aria-label="' + esc(U.tabs) + '">' +
       SCIENCE.groups.map((g) => '<button type="button" role="tab" id="sci-tab-' + g.id + '" data-science="' + g.id + '" aria-selected="' + (g.id === group) + '" tabindex="' + (g.id === group ? '0' : '-1') + '" aria-controls="sci-panel-' + g.id + '"' +
         (g.id === 'pas-prouve'
-          ? ' aria-label="' + esc(g.label) + ', ' + itemsOf(g.id).length + ' fiches"><span class="sci-tab-meta">' + icon('question') + '<span class="sci-tab-count" aria-hidden="true">' + itemsOf(g.id).length + '</span></span><span class="sci-tab-label">' + esc(g.label) + '</span>'
+          ? '><span class="sci-tab-meta">' + icon('question') + '<span class="sci-tab-count">' + itemsOf(g.id).length + '</span></span> <span class="sci-tab-label">' + esc(g.label) + '</span>'
           : '>' + esc(g.label)) + '</button>').join('') +
       '</div></div>' +
       SCIENCE.groups.map((g) => '<section class="sci-panel" role="tabpanel" id="sci-panel-' + g.id + '" data-science-panel="' + g.id + '" aria-labelledby="sci-tab-' + g.id + '"' + (g.id === group ? '' : ' hidden') + '>' +

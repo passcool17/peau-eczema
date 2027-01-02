@@ -1,5 +1,5 @@
 // Service worker de « Peau & Eczéma · soins doux ». Change VERSION à chaque publication.
-const VERSION = '1.2.3';
+const VERSION = '1.2.4';
 const CACHE = 'peau-eczema-' + VERSION;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'js/app.js', 'js/data.js', 'js/avatar.js', 'js/guide.js', 'js/science.js',

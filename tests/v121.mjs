@@ -239,11 +239,11 @@ await section('Accessibilité et version', async () => {
   ok(await p.evaluate(() => document.activeElement?.id) === 'main' && hash().startsWith('#/sources'), 'lien d’évitement sur Sources');
 
   await nav('#/apropos');
-  ok((await p.locator('main').innerText()).includes('version 1.2.3'), 'À propos : version 1.2.3');
+  ok((await p.locator('main').innerText()).includes('version 1.2.4'), 'À propos : version 1.2.4');
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.reload({ waitUntil: 'networkidle' });
   const keys = await p.evaluate(() => caches.keys());
-  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.3', 'cache du service worker : ' + keys.join(','));
+  ok(keys.length === 1 && keys[0] === 'peau-eczema-1.2.4', 'cache du service worker : ' + keys.join(','));
   ok(await p.locator('meta[property="og:image"]').count() === 1 && await p.locator('meta[name="twitter:card"][content="summary_large_image"]').count() === 1, 'balises de partage conservées');
 });
 ok(errs.length === 0, 'console : ' + errs.length + ' erreur(s) ou avertissement(s) ' + errs.join(' | '));
